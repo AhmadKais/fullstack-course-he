@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="עבודת הבית המסכמת ב-HTML: מקבלים כרטיס אישי לפי מספר זהות, ובודקים את 4 דפי האתר לכל יום">
+  <title>כרטיס אישי ובודק</title>
+  <style>
+    :root {
+      --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1b; --muted: #66665f;
+      --line: #e2e2dc; --ok: #1f7a3f; --ok-bg: #e6f4ea; --bad: #b3261e; --bad-bg: #fce8e6;
+      --accent: #2b59c3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161615; --card: #20201e; --text: #ececea; --muted: #a3a39b;
+        --line: #33332f; --ok: #6fcf8f; --ok-bg: #16301f; --bad: #f28b82; --bad-bg: #3a1a18;
+        --accent: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.6 system-ui, "Segoe UI", Arial, sans-serif;
+    }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 0 0 4px; font-size: 1.7rem; }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    label { font-weight: 600; display: block; margin-bottom: 6px; }
+    textarea {
+      width: 100%; min-height: 160px; font: 13px/1.5 ui-monospace, Consolas, monospace;
+      padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--bg); color: var(--text); direction: ltr; text-align: left;
+    }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    button {
+      font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--accent); background: var(--accent); color: var(--card);
+    }
+    button.secondary { background: transparent; color: var(--accent); }
+    .hint { color: var(--muted); font-size: 0.9rem; }
+    .summary { font-size: 1.2rem; font-weight: 700; }
+    .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .bar span { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+    h2 { font-size: 1.1rem; margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px; }
+    h2 small { color: var(--muted); font-weight: 500; }
+    ul.checks { list-style: none; margin: 0; padding: 0; }
+    ul.checks li { padding: 6px 10px; border-radius: 6px; margin: 3px 0; display: flex; gap: 8px; }
+    ul.checks li.ok { background: var(--ok-bg); }
+    ul.checks li.bad { background: var(--bad-bg); }
+    ul.checks li .mark { font-weight: 700; flex: none; width: 1.2em; }
+    ul.checks li.ok .mark { color: var(--ok); }
+    ul.checks li.bad .mark { color: var(--bad); }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; direction: ltr; unicode-bidi: isolate; }
+    .note { font-size: .85rem; color: var(--muted); }
+    #results:empty { display: none; }
+    #card:empty { display: none; }
+    input[type="text"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); width: 14em; max-width: 100%; }
+    .pcard { border: 2px dashed var(--accent); border-radius: 12px; padding: 12px 16px; margin-top: 14px; }
+    .pcard h3 { font-size: 1rem; margin: 14px 0 4px; }
+    .pcard ul { margin: 0; padding-inline-start: 22px; }
+    .pcode { font-size: 1.1rem; margin: 0; }
+    .pcode b { font-family: ui-monospace, Consolas, monospace; font-size: 1.4rem; letter-spacing: 2px; color: var(--accent); }
+    .ptopic { font-size: 1.2rem; margin: 6px 0; }
+    @media print { button, .row, #files-card, #results { display: none !important; } .card { border: none; } }
+    select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    .field { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>📇 כרטיס אישי ובודק</h1>
+    <p class="lead">לכל אחד יש כרטיס עם דרישות אישיות. קודם מקבלים את הכרטיס, ואחר כך בודקים את האתר.</p>
+
+    <div class="card">
+      <label for="sid">שלב א: מספר תעודת זהות (9 ספרות)</label>
+      <div class="row" style="margin-top:0">
+        <input type="text" id="sid" inputmode="numeric" autocomplete="off" dir="ltr">
+        <button type="button" id="show-card">הצגת הכרטיס שלי</button>
+        <button type="button" id="print-card" class="secondary">הדפסה</button>
+      </div>
+      <p class="hint">המספר נשאר רק בדפדפן שלכם. הוא לא נשלח לשום מקום.</p>
+      <div id="card"></div>
+    </div>
+
+    <p class="lead" style="margin-top:24px">שלב ב: בחרו את 4 הקבצים של האתר ואת היום שסיימתם.
+      הבודק בודק את היום הזה <strong>וגם את כל הימים שלפניו</strong>.
+      הוא סופר תגיות. הוא <strong>לא</strong> בודק שבחרתם אותן נכון; את זה בודק המרצה.</p>
+
+    <div class="card" id="files-card">
+      <label for="file">1. בחרו את 4 הקבצים יחד (לחצו Ctrl ובחרו את כולם)</label>
+      <input type="file" id="file" accept=".html,.htm" multiple>
+      <p class="hint">או הדביקו כאן את הקוד של כל הדפים, אחד אחרי השני:</p>
+      <label for="paste" class="hint">קוד HTML</label>
+      <textarea id="paste" placeholder="<!DOCTYPE html>..."></textarea>
+
+      <div class="field">
+        <label for="day">2. איזה יום סיימתם?</label>
+        <select id="day">
+          <option value="1">יום 1 – שלד הדף</option>
+          <option value="2">יום 2 – טקסט</option>
+          <option value="3">יום 3 – רשימות וטבלה</option>
+          <option value="4">יום 4 – קישורים, תמונות ומדיה</option>
+          <option value="5" selected>יום 5 – טופס (בדיקה מלאה)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button type="button" id="run">בדיקה</button>
+        <button type="button" id="clear" class="secondary">ניקוי</button>
+        <span class="hint" id="status"></span>
+      </div>
+    </div>
+
+    <div id="results" aria-live="polite"></div>
+  </main>
+
+  <script>
+    // Every check receives (doc, raw): doc = parsed page, raw = source text.
+    // A check returns true/false, or [true/false, "detail shown to the student"].
+    const has = (doc, sel) => !!doc.querySelector(sel);
+    const n = (doc, sel) => doc.querySelectorAll(sel).length;
+    const all = (doc, sel) => [...doc.querySelectorAll(sel)];
+    const SHAPES = "rect, circle, ellipse, line, polygon, polyline, path, text";
+    const FIELDS = 'input:not([type="hidden"]):not([type="submit"]):not([type="reset"]):not([type="button"]):not([type="image"]), select, textarea';
+    const everyPage = (P, fn) => { const bad = P.filter(p => !fn(p)); return [!bad.length, bad.length ? `חסר ב: ${bad.map(p => p.name).join(", ")}` : ""]; };
+    const short = s => s.trim().replace(/\s+/g, " ").slice(0, 30);
+
+    const PAGES = ["index.html", "guide.html", "gallery.html", "contact.html"];
+
+    // Checks that every one of the 4 pages must pass (day 1)
+    const PAGE_CHECKS = [
+      ["<code>&lt;!DOCTYPE html&gt;</code> בשורה הראשונה", (d, r) => /^\s*<!doctype\s+html\s*>/i.test(r)],
+      ["<code>html lang=\"he\" dir=\"rtl\"</code>", d => d.documentElement.getAttribute("lang") === "he" && d.documentElement.getAttribute("dir") === "rtl"],
+      ["<code>meta charset</code> + <code>viewport</code>", d => has(d, "meta[charset]") && has(d, 'meta[name="viewport"]')],
+      ["<code>title</code> בלי TODO", d => !!d.title.trim() && !/TODO/i.test(d.title)],
+      ["<code>meta name=\"description\"</code>", d => !!d.querySelector('meta[name="description"]')?.getAttribute("content")?.trim()],
+      ["קישור \"דלג לתוכן\" ראשון ב-body", d => {
+        const first = d.body.firstElementChild;
+        if (!first || first.tagName !== "A") return [false, "הדבר הראשון ב-body צריך להיות <a href=\"#main\">"];
+        const id = (first.getAttribute("href") || "").slice(1);
+        return [!!id && !!d.getElementById(id), id ? "" : "חסר href=\"#main\""]; }],
+      ["<code>nav aria-label</code> בתוך <code>header</code> עם קישורים ל-4 הדפים", d => {
+        const hrefs = all(d, "header nav[aria-label] a").map(a => (a.getAttribute("href") || "").replace(/^\.\//, ""));
+        const miss = PAGES.filter(p => !hrefs.includes(p));
+        return [!miss.length, miss.length ? `אין קישור ל: ${miss.join(", ")}` : ""]; }],
+      ["<code>aria-current=\"page\"</code> על הקישור של הדף הזה", (d, r, name) => {
+        const cur = all(d, 'nav a[aria-current="page"]');
+        if (cur.length !== 1) return [false, `נמצאו ${cur.length}. צריך בדיוק אחד`];
+        const href = (cur[0].getAttribute("href") || "").replace(/^\.\//, "");
+        return PAGES.includes(name) ? [href === name, href === name ? "" : `הוא על ${href}, אבל הדף הזה הוא ${name}`] : true; }],
+      ["<code>main</code> אחד בדיוק", d => n(d, "main") === 1],
+      ["<code>h1</code> אחד בדיוק, בתוך <code>main</code>", d => { const c = n(d, "h1"); return [c === 1 && has(d, "main h1"), `נמצאו ${c}`]; }],
+      ["לכל <code>section</code> יש <code>h2</code>", d => {
+        const bad = all(d, "section").filter(x => !x.querySelector(":scope > h2"));
+        return [!bad.length, bad.length ? `חסר h2 ב-section id="${bad[0].id}"` : ""]; }],
+      ["<code>footer</code> עם <code>address</code> ו-<code>&amp;copy;</code>", (d, r) => has(d, "footer address") && /&copy;|©/.test(r)],
+      ["לא מדלגים על רמות כותרות", d => {
+        let prev = 0;
+        for (const h of all(d, "h1,h2,h3,h4,h5,h6")) {
+          const lvl = +h.tagName[1];
+          if (lvl > prev + 1) return [false, `קפיצה מ-h${prev || "?"} ל-h${lvl}: "${short(h.textContent)}"`];
+          prev = lvl;
+        }
+        return true; }],
+      ["כל <code>id</code> בדף ייחודי", d => {
+        const ids = all(d, "[id]").map(e => e.id); const dup = ids.find((x, i) => ids.indexOf(x) !== i);
+        return [!dup, dup ? `ה-id "${dup}" מופיע יותר מפעם אחת` : ""]; }],
+      ["אין CSS (<code>style</code> / <code>style=\"\"</code>)", d => !has(d, "style, [style], link[rel=stylesheet]")],
+    ];
+
+    // Content checks: d = all 4 pages merged into one document, r = all source text, P = the pages
+    const DAYS = [
+      { day: 1, title: "1️⃣ יום 1 – באתר כולו", items: [
+        ["נבדקו 4 הדפים: index, guide, gallery, contact", (d, r, P) => {
+          const names = P.map(p => p.name.toLowerCase());
+          const miss = PAGES.filter(x => !names.includes(x));
+          return [!miss.length, miss.length ? `חסר: ${miss.join(", ")} (בחרו את כל 4 הקבצים יחד)` : ""]; }],
+        ["לכל דף <code>title</code> שונה", (d, r, P) => {
+          const t = P.map(p => p.doc.title.trim()); const dup = t.find((x, i) => t.indexOf(x) !== i);
+          return [!dup, dup ? `הכותרת "${dup}" מופיעה ביותר מדף אחד` : ""]; }],
+        ["הערת HTML שכתבתם בעצמכם", (d, r) => (r.match(/<!--[\s\S]*?-->/g) || []).some(c => !/TODO|====|יום\s*\d/.test(c))],
+        ["לפחות 2 פסקאות בהיכרות (<code>#about</code>)", d => n(d, "#about p") >= 2],
+        ["<code>br</code> ו-<code>hr</code>", d => has(d, "main br, address br") && has(d, "hr")],
+      ]},
+      { day: 2, title: "2️⃣ יום 2 – טקסט", items: [
+        ["<code>h3</code> ו-<code>h4</code>", d => has(d, "h3") && has(d, "h4")],
+        ["<code>strong</code> ו-<code>em</code>", d => has(d, "strong") && has(d, "em")],
+        ["<code>b</code> או <code>i</code>", d => has(d, "b, i")],
+        ["<code>mark</code> ו-<code>small</code>", d => has(d, "mark") && has(d, "small")],
+        ["<code>abbr</code> עם <code>title</code>", d => all(d, "abbr").some(a => a.title.trim())],
+        ["<code>sub</code> ו-<code>sup</code>", d => has(d, "sub") && has(d, "sup")],
+        ["<code>del</code> ו-<code>ins</code>", d => has(d, "del") && has(d, "ins")],
+        ["<code>blockquote cite</code> + <code>cite</code> + <code>q</code>", d => has(d, "blockquote[cite]") && has(d, "cite") && has(d, "q")],
+        ["<code>time</code> עם <code>datetime</code> בפורמט 2026-08-08", d => {
+          const t = all(d, "time[datetime]");
+          if (!t.length) return false;
+          const bad = t.find(x => !/^\d{4}(-\d{2}(-\d{2})?)?([T ]\d{2}:\d{2}.*)?$|^\d{2}:\d{2}/.test(x.getAttribute("datetime")));
+          return [!bad, bad ? `פורמט לא תקין: "${bad.getAttribute("datetime")}"` : ""]; }],
+        ["<code>code</code>, <code>pre</code>, <code>kbd</code>", d => has(d, "code") && has(d, "pre") && has(d, "kbd")],
+        ["<code>span</code> ו-<code>div</code>", d => has(d, "span") && has(d, "div")],
+        ["לפחות 4 ישויות שונות", (d, r) => {
+          const found = new Set((r.match(/&([a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);/gi) || []).map(e => e.toLowerCase()));
+          return [found.size >= 4, `נמצאו ${found.size}: ${[...found].join(" ") || "אין"}`]; }],
+      ]},
+      { day: 3, title: "3️⃣ יום 3 – רשימות, טבלה ושאלות", items: [
+        ["תוכן עניינים: <code>nav</code> בתוך <code>main</code> עם 3 קישורי עוגן שעובדים", (d, r, P) => P.some(p => {
+          const links = all(p.doc, "main nav[aria-label] a[href^='#']");
+          return links.length >= 3 && links.every(a => p.doc.getElementById(a.getAttribute("href").slice(1))); })],
+        ["<code>ul</code> עם 4 פריטים לפחות", d => all(d, "main ul").some(u => u.querySelectorAll(":scope > li").length >= 4)],
+        ["<code>ol</code> עם <code>reversed</code> / <code>start</code> / <code>type</code>", d => has(d, "ol[start], ol[reversed], ol[type]")],
+        ["רשימה מקוננת (בתוך <code>li</code>)", d => has(d, "li > ul, li > ol")],
+        ["<code>dl</code> עם 3 מונחים לפחות", d => all(d, "dl").some(x => x.querySelectorAll("dt").length >= 3 && x.querySelector("dd"))],
+        ["טבלה: <code>caption</code> ראשון, <code>thead</code>, <code>tbody</code>, <code>tfoot</code>", d =>
+          all(d, "table").some(t => t.firstElementChild?.tagName === "CAPTION" && t.querySelector("thead") && t.querySelector("tbody") && t.querySelector("tfoot"))],
+        ["4 שורות נתונים לפחות ב-<code>tbody</code>", d => all(d, "tbody").some(b => b.querySelectorAll("tr").length >= 4)],
+        ["<code>th</code> עם <code>scope</code>", d => has(d, "th[scope]")],
+        ["<code>colspan</code> ו-<code>rowspan</code>", d => has(d, "table [colspan]") && has(d, "table [rowspan]")],
+        ["3 <code>details</code> + <code>summary</code> לפחות", d => { const c = n(d, "details > summary"); return [c >= 3, `נמצאו ${c}`]; }],
+        ["<code>aside</code> עם כותרת, מחוץ ל-<code>main</code>", d => all(d, "aside").some(a => !a.closest("main") && a.querySelector("h2, h3"))],
+      ]},
+      { day: 4, title: "4️⃣ יום 4 – קישורים, תמונות ומדיה", items: [
+        ["3 <code>img</code> לפחות", d => { const c = n(d, "img"); return [c >= 3, `נמצאו ${c}`]; }],
+        ["לכל <code>img</code> יש <code>alt</code> אמיתי, <code>width</code>, <code>height</code>", d => {
+          const imgs = all(d, "img"); if (!imgs.length) return false;
+          const bad = imgs.find(i => !i.getAttribute("alt")?.trim() || /^(תמונה|image|img|pic)$|\.(jpe?g|png|webp|gif)$/i.test(i.getAttribute("alt").trim()) || !i.hasAttribute("width") || !i.hasAttribute("height"));
+          return [!bad, bad ? `בעיה בתמונה: ${bad.getAttribute("src") || "?"}` : ""]; }],
+        ["נתיבי תמונות יחסיים (לא <code>C:\\</code>)", d => {
+          const bad = all(d, "img[src], source[srcset], video[poster]").find(e => /^[a-z]:[\\/]|^file:|\\/i.test(e.getAttribute("src") || e.getAttribute("srcset") || e.getAttribute("poster") || ""));
+          return [!bad, bad ? "יש נתיב מלא מהמחשב. כתבו images/שם.jpg" : ""]; }],
+        ["<code>loading=\"lazy\"</code> על תמונה", d => has(d, 'img[loading="lazy"]')],
+        ["<code>figure</code> + <code>figcaption</code>", d => has(d, "figure figcaption")],
+        ["<code>picture</code> + <code>source</code>, או <code>srcset</code>", d => has(d, "picture source[srcset]") || has(d, "img[srcset]")],
+        ["<code>article</code> עם כותרת", d => has(d, "article h2, article h3, article h4")],
+        ["<code>video</code> עם <code>controls</code> ו-<code>poster</code>", d => has(d, "video[controls][poster]")],
+        ["וידאו: 2 <code>source</code> + <code>track</code> + תוכן גיבוי", d => all(d, "video").some(v => v.querySelectorAll("source").length >= 2 && v.querySelector("track") && v.textContent.trim())],
+        ["<code>audio controls</code> + <code>source</code> + תוכן גיבוי", d => all(d, "audio[controls]").some(a => a.querySelector("source") && a.textContent.trim())],
+        ["<code>iframe</code> עם <code>title</code> ו-<code>loading=\"lazy\"</code>", d => all(d, 'iframe[loading="lazy"]').some(f => f.title.trim())],
+        ["לוגו <code>svg</code> (2 צורות לפחות) ב-header של כל דף", (d, r, P) => everyPage(P, p => all(p.doc, "header svg").some(s => s.querySelectorAll(SHAPES).length >= 2))],
+        ["קישורי <code>mailto:</code> ו-<code>tel:</code> ב-footer של כל דף", (d, r, P) => everyPage(P, p => has(p.doc, 'footer a[href^="mailto:"]') && has(p.doc, 'footer a[href^="tel:"]'))],
+        ["קישור חיצוני עם <code>target=\"_blank\"</code> ו-<code>rel=\"noopener noreferrer\"</code>", d => has(d, 'a[href^="http"][target="_blank"][rel*="noopener"]')],
+        ["סרטון רקע: <code>video autoplay muted loop</code>", d => has(d, "video[autoplay][muted][loop]")],
+        ["<code>sandbox</code> על ה-<code>iframe</code>", d => has(d, "iframe[sandbox]")],
+        ["קישור <code>download</code>", d => has(d, "a[download][href]")],
+        ["<code>&lt;link rel=\"icon\"&gt;</code> בכל דף", (d, r, P) => everyPage(P, p => has(p.doc, 'head link[rel~="icon"][href]'))],
+        ["Open Graph: <code>og:title</code>, <code>og:description</code>, <code>og:image</code>", d => { const miss = ["og:title", "og:description", "og:image"].filter(p => !has(d, `meta[property="${p}"][content]`)); return [!miss.length, miss.length ? `חסר: ${miss.join(", ")}` : ""]; }],
+      ]},
+      { day: 5, title: "5️⃣ יום 5 – טופס", items: [
+        ["<code>form</code> עם <code>action</code> ו-<code>method</code>", d => has(d, "form[action][method]")],
+        ["2 <code>fieldset</code> עם <code>legend</code>", d => { const c = n(d, "form fieldset > legend"); return [c >= 2, `נמצאו ${c}`]; }],
+        ["לכל שדה יש <code>label for</code> מחובר", d => {
+          const f = all(d, FIELDS); if (!f.length) return false;
+          const bad = f.find(x => !x.closest("label") && !(x.id && d.querySelector(`label[for="${CSS.escape(x.id)}"]`)));
+          return [!bad, bad ? `לשדה בלי label: ${bad.id || bad.name || bad.tagName.toLowerCase()}` : ""]; }],
+        ["לכל שדה יש <code>name</code>", d => {
+          const f = all(d, FIELDS); if (!f.length) return false;
+          const bad = f.find(x => !x.getAttribute("name"));
+          return [!bad, bad ? `לשדה בלי name: ${bad.id || bad.tagName.toLowerCase()}` : ""]; }],
+        ["8 סוגי <code>input type</code> שונים לפחות", d => {
+          const t = new Set(all(d, "input").map(i => (i.getAttribute("type") || "text").toLowerCase()));
+          ["hidden", "submit", "reset", "button", "image"].forEach(x => t.delete(x));
+          return [t.size >= 8, `נמצאו ${t.size}: ${[...t].join(", ") || "אין"}`]; }],
+        ["קבוצת <code>radio</code> (2+ עם אותו <code>name</code>)", d => {
+          const names = all(d, 'input[type="radio"][name]').map(r => r.name);
+          return names.some(x => names.filter(y => y === x).length >= 2); }],
+        ["<code>select</code> + <code>optgroup</code> + <code>option</code>", d => has(d, "select optgroup option")],
+        ["<code>input list</code> + <code>datalist</code>", d => all(d, "input[list]").some(i => d.getElementById(i.getAttribute("list"))?.tagName === "DATALIST")],
+        ["<code>textarea</code>", d => has(d, "textarea")],
+        ["ולידציה: <code>required</code>, <code>minlength</code>/<code>maxlength</code>, <code>min</code>/<code>max</code>, <code>pattern</code>, <code>placeholder</code>", d => {
+          const need = { required: "[required]", "minlength/maxlength": "[minlength], [maxlength]", "min/max": "[min], [max]", pattern: "[pattern]", placeholder: "[placeholder]" };
+          const miss = Object.keys(need).filter(k => !has(d, need[k]));
+          return [!miss.length, miss.length ? `חסר: ${miss.join(", ")}` : ""]; }],
+        ["כפתורי <code>submit</code> ו-<code>reset</code>", d => has(d, 'button[type="submit"], input[type="submit"]') && has(d, 'button[type="reset"], input[type="reset"]')],
+        ["<code>autocomplete</code> על 2 שדות לפחות", d => { const c = n(d, "form [autocomplete]"); return [c >= 2, `נמצאו ${c}`]; }],
+        ["<code>checked</code> ו-<code>selected</code>", d => has(d, "input[checked]") && has(d, "option[selected]")],
+        ["<code>input type=\"file\"</code> עם <code>accept</code>", d => has(d, 'input[type="file"][accept]')],
+        ["שדה <code>readonly</code>", d => has(d, "input[readonly], textarea[readonly]")],
+        ["שדה <code>type=\"hidden\"</code> עם name ו-value", d => has(d, 'input[type="hidden"][name][value]')],
+]},
+    ];
+
+    const BONUS = [
+      ["+4 · <code>canvas</code> עם תוכן גיבוי וסקריפט", (d, r) => all(d, "canvas").some(c => c.textContent.trim()) && /getContext\(/.test(r)],
+      ["+3 · <code>srcset</code> עם גדלים (<code>w</code>) ו-<code>sizes</code>", d => all(d, "img[srcset][sizes], source[srcset][sizes]").some(e => /\d+w/.test(e.getAttribute("srcset")))],
+      ["+3 · קובץ .vtt משלכם (המרצה בודק ידנית)", () => [false, "את זה הבודק לא יכול לראות"]],
+    ];
+
+    // ================= Personal card =================
+    // The same ID always produces the same card (seeded random), so students and the lecturer see the same thing.
+    const TOPICS = [
+      { e: "🏰", t: "עכו העתיקה", key: "עכו", rows: "אתר", col2: "תקופה", group: "מחיר כניסה", sub: ["מבוגר", "ילד"], form: "הרשמה לסיור מודרך" },
+      { e: "🌊", t: "חיפה", key: "חיפה", rows: "אתר", col2: "שכונה", group: "שעות פתיחה", sub: ["פתיחה", "סגירה"], form: "הרשמה לסיור בעיר" },
+      { e: "🕍", t: "העיר העתיקה בירושלים", key: "ירושלים", rows: "אתר", col2: "רובע", group: "מחיר כניסה", sub: ["מבוגר", "ילד"], form: "הרשמה לסיור" },
+      { e: "🐠", t: "אילת", key: "אילת", rows: "אטרקציה", col2: "סוג", group: "מחיר", sub: ["מבוגר", "ילד"], form: "הזמנת חבילת נופש" },
+      { e: "🏞️", t: "הכנרת", key: "כנרת", rows: "חוף", col2: "צד האגם", group: "מחיר", sub: ["חניה", "כניסה"], form: "הזמנת מקום בקמפינג" },
+      { e: "🏜️", t: "טיולים בנגב", key: "נגב", rows: "מסלול", col2: "אזור", group: "משך", sub: ["ק\"מ", "שעות"], form: "הרשמה לטיול מאורגן" },
+      { e: "⚽", t: "כדורגל ישראלי", key: "כדורגל", rows: "קבוצה", col2: "עיר", group: "שערים", sub: ["זכות", "חובה"], form: "הרשמה לחוג כדורגל" },
+      { e: "🏀", t: "כדורסל", key: "כדורסל", rows: "שחקן", col2: "עמדה", group: "נקודות למשחק", sub: ["בית", "חוץ"], form: "הרשמה לליגת שכונות" },
+      { e: "🏃", t: "ריצה", key: "ריצה", rows: "מרוץ", col2: "עיר", group: "זמן שיא", sub: ["גברים", "נשים"], form: "הרשמה למרוץ" },
+      { e: "🏊", t: "שחייה", key: "שחייה", rows: "סגנון", col2: "רמת קושי", group: "שיא עולם", sub: ["גברים", "נשים"], form: "הרשמה לקורס שחייה" },
+      { e: "🚴", t: "רכיבת אופניים", key: "אופניים", rows: "מסלול", col2: "אזור", group: "אורך", sub: ["ק\"מ", "שעות"], form: "הרשמה לרכיבה קבוצתית" },
+      { e: "🧘", t: "יוגה", key: "יוגה", rows: "תנוחה", col2: "רמה", group: "זמן החזקה (שניות)", sub: ["מתחילים", "מתקדמים"], form: "הרשמה לשיעור ניסיון" },
+      { e: "🏋️", t: "אימון בחדר כושר", key: "כושר", rows: "תרגיל", col2: "שריר", group: "חזרות", sub: ["מתחילים", "מתקדמים"], form: "הרשמה למנוי" },
+      { e: "🧆", t: "חומוס", key: "חומוס", rows: "מסעדה", col2: "עיר", group: "מחיר", sub: ["מנה רגילה", "מנה גדולה"], form: "הזמנת שולחן" },
+      { e: "🍣", t: "סושי", key: "סושי", rows: "סוג", col2: "מרכיב עיקרי", group: "מחיר", sub: ["4 יחידות", "8 יחידות"], form: "הזמנת משלוח" },
+      { e: "🍰", t: "אפיית עוגות", key: "עוג", rows: "עוגה", col2: "סוג בצק", group: "זמן", sub: ["הכנה", "אפייה"], form: "הרשמה לסדנת אפייה" },
+      { e: "🥘", t: "המטבח המרוקאי", key: "מרוקאי", rows: "מנה", col2: "חג", group: "זמן", sub: ["הכנה", "בישול"], form: "הרשמה לסדנת בישול" },
+      { e: "🍫", t: "שוקולד", key: "שוקולד", rows: "סוג", col2: "ארץ", group: "אחוזים", sub: ["קקאו", "סוכר"], form: "הזמנת מארז מתנה" },
+      { e: "🎸", t: "גיטרה", key: "גיטרה", rows: "דגם", col2: "סוג", group: "מחיר", sub: ["חדש", "יד שנייה"], form: "הרשמה לשיעור ניסיון" },
+      { e: "🎹", t: "פסנתר", key: "פסנתר", rows: "יצירה", col2: "מלחין", group: "אורך", sub: ["עמודים", "דקות"], form: "הרשמה לשיעורי פסנתר" },
+      { e: "📷", t: "צילום", key: "צילום", rows: "מצלמה", col2: "חברה", group: "מחיר", sub: ["גוף בלבד", "עם עדשה"], form: "הרשמה לסדנת צילום" },
+      { e: "🎨", t: "ציור", key: "ציור", rows: "חומר", col2: "סוג", group: "מחיר", sub: ["קטן", "גדול"], form: "הרשמה לחוג ציור" },
+      { e: "🎮", t: "משחקי מחשב", key: "משחק", rows: "משחק", col2: "ז'אנר", group: "ציון", sub: ["מבקרים", "שחקנים"], form: "הרשמה לטורניר" },
+      { e: "♟️", t: "שחמט", key: "שחמט", rows: "אלוף עולם", col2: "מדינה", group: "שנות אליפות", sub: ["התחלה", "סוף"], form: "הרשמה לטורניר שחמט" },
+      { e: "🎬", t: "סרטי אנימציה", key: "אנימציה", rows: "סרט", col2: "אולפן", group: "ציון", sub: ["מבקרים", "קהל"], form: "הזמנת כרטיסים להקרנה" },
+      { e: "🦸", t: "גיבורי על", key: "גיבור", rows: "גיבור", col2: "הוצאה", group: "הופעה ראשונה", sub: ["בקומיקס", "בסרט"], form: "הרשמה לכנס מעריצים" },
+      { e: "🪐", t: "מערכת השמש", key: "שמש", rows: "כוכב לכת", col2: "סוג", group: "נתונים", sub: ["קוטר (ק\"מ)", "ירחים"], form: "הרשמה לערב תצפית כוכבים" },
+      { e: "🦖", t: "דינוזאורים", key: "דינוזאור", rows: "דינוזאור", col2: "תקופה", group: "מידות", sub: ["אורך", "משקל"], form: "הרשמה לסיור במוזיאון" },
+      { e: "🐕", t: "כלבים", key: "כלב", rows: "גזע", col2: "ארץ מוצא", group: "גובה (ס\"מ)", sub: ["זכר", "נקבה"], form: "הרשמה לקורס אילוף" },
+      { e: "🐬", t: "עולם הים", key: "ים", rows: "בעל חיים", col2: "אוקיינוס", group: "גודל", sub: ["אורך", "משקל"], form: "הרשמה לצלילת היכרות" },
+      { e: "🪴", t: "צמחי בית", key: "צמח", rows: "צמח", col2: "כמות אור", group: "השקיה בשבוע", sub: ["קיץ", "חורף"], form: "הזמנת צמחים" },
+      { e: "🚗", t: "מכוניות חשמליות", key: "חשמלי", rows: "דגם", col2: "חברה", group: "טווח נסיעה (ק\"מ)", sub: ["קיץ", "חורף"], form: "הרשמה לנסיעת מבחן" },
+    ];
+    const OL = [
+      { attr: "reversed", code: "<ol reversed>", sel: "ol[reversed]" },
+      { attr: 'type="I"', code: '<ol type="I">', sel: 'ol[type="I"]' },
+      { attr: 'type="a"', code: '<ol type="a">', sel: 'ol[type="a"]' },
+      { attr: 'type="A"', code: '<ol type="A">', sel: 'ol[type="A"]' },
+      { attr: 'type="i"', code: '<ol type="i">', sel: 'ol[type="i"]' },
+      { attr: "start", code: null, sel: null },
+    ];
+    const ENTITIES = [
+      { code: "&deg;", show: "°", hint: "מעלות, למשל 30&deg;" },
+      { code: "&times;", show: "×", hint: "כפול, למשל 2&times;3" },
+      { code: "&hellip;", show: "…", hint: "שלוש נקודות" },
+      { code: "&reg;", show: "®", hint: "סימן רשום" },
+      { code: "&trade;", show: "™", hint: "סימן מסחרי" },
+      { code: "&euro;", show: "€", hint: "מחיר באירו" },
+      { code: "&frac12;", show: "½", hint: "חצי" },
+      { code: "&rarr;", show: "→", hint: "חץ" },
+    ];
+    const SHAPE_HE = { circle: "עיגול <code>circle</code>", rect: "מלבן <code>rect</code>", line: "קו <code>line</code>", polygon: "מצולע <code>polygon</code>", ellipse: "אליפסה <code>ellipse</code>" };
+    const SHAPE_SETS = [["circle", "rect"], ["circle", "line"], ["rect", "polygon"], ["ellipse", "line"], ["circle", "polygon"], ["rect", "line", "circle"], ["ellipse", "rect"], ["polygon", "line"]];
+    const COLORS = [["red", "אדום"], ["blue", "כחול"], ["green", "ירוק"], ["orange", "כתום"], ["purple", "סגול"], ["gold", "זהב"], ["teal", "טורקיז"], ["navy", "כחול כהה"], ["crimson", "ארגמן"], ["brown", "חום"]];
+    const TYPES = ["number", "date", "time", "url", "range", "color", "search"];
+    const PATTERNS = [
+      { field: "טלפון נייד", type: "tel", pattern: "05[0-9]{8}", example: "0501234567" },
+      { field: "מיקוד", type: "text", pattern: "[0-9]{7}", example: "6100000" },
+      { field: "מספר תעודת זהות", type: "text", pattern: "[0-9]{9}", example: "123456789" },
+      { field: "קוד קופון", type: "text", pattern: "[A-Z]{3}[0-9]{2}", example: "ABC12" },
+    ];
+
+    function rng(seed) { // mulberry32
+      return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    }
+    function hash(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+    function makeCard(rawId) {
+      const id = String(rawId).replace(/\D/g, "");
+      if (id.length < 5) return null;
+      const r = rng(hash("html-hw-2026:" + id));
+      const pick = arr => arr[Math.floor(r() * arr.length)];
+      const int = (a, b) => a + Math.floor(r() * (b - a + 1));
+      const shuffle = arr => arr.map(x => [r(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const code = Array.from({ length: 4 }, () => ABC[Math.floor(r() * ABC.length)]).join("");
+      const ol = { ...pick(OL) };
+      if (ol.attr === "start") { const s = int(3, 9); ol.attr = `start="${s}"`; ol.code = `<ol start="${s}">`; ol.sel = `ol[start="${s}"]`; }
+      const [color, colorHe] = pick(COLORS);
+      const method = pick(["get", "post"]);
+      return {
+        id, code, topic: pick(TOPICS), ol,
+        tableRows: int(4, 6), faq: int(3, 5), dl: int(3, 5),
+        entities: shuffle(ENTITIES).slice(0, 2),
+        images: int(3, 4), shapes: pick(SHAPE_SETS), color, colorHe,
+        iframe: pick(["map", "youtube"]),
+        method, types: shuffle(TYPES).slice(0, 4), pattern: pick(PATTERNS), fieldsets: int(2, 3),
+      };
+    }
+
+    function cardHtml(c) {
+      const t = c.topic;
+      const li = (s) => `<li>${s}</li>`;
+      return `<div class="pcard">
+        <p class="pcode">קוד כרטיס: <b dir="ltr">${c.code}</b></p>
+        <p class="ptopic">${t.e} הנושא שלכם: <b>${t.t}</b></p>
+        <p class="note">הכרטיס הזה אישי. מספר הזהות <span dir="ltr">${c.id}</span> תמיד יקבל את אותו כרטיס, וכך גם המרצה רואה אותו.</p>
+        <h3>יום 1 – שלד</h3><ul>
+          ${li(`שם האתר והתוכן: על <b>${t.t}</b>.`)}
+          ${li(`ב-<code>footer</code> של <b>כל 4 הדפים</b>: <code>&lt;p&gt;&lt;small&gt;קוד כרטיס: ${c.code}&lt;/small&gt;&lt;/p&gt;</code>`)}
+        </ul>
+        <h3>יום 2 – טקסט</h3><ul>
+          ${li(`בין הישויות שלכם חייבות להיות: ${c.entities.map(e => `<code>${e.code.replace("&", "&amp;")}</code> (${e.show}, ${e.hint.replace(/&/g, "&amp;")})`).join(" ו-")}.`)}
+        </ul>
+        <h3>יום 3 – המדריך</h3><ul>
+          ${li(`הרשימה הממוספרת שלכם: <code>${c.ol.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code>`)}
+          ${li(`מילון מונחים <code>dl</code>: לפחות <b>${c.dl}</b> מונחים.`)}
+          ${li(`הטבלה: כל שורה היא <b>${t.rows}</b>. עמודה שנייה: <b>${t.col2}</b> (שם תשימו את ה-<code>rowspan</code>). כותרת מאוחדת עם <code>colspan="2"</code>: <b>${t.group}</b>, ומתחתיה <b>${t.sub[0]}</b> | <b>${t.sub[1]}</b>.`)}
+          ${li(`בטבלה לפחות <b>${c.tableRows}</b> שורות נתונים ב-<code>tbody</code>.`)}
+          ${li(`שאלות נפוצות: לפחות <b>${c.faq}</b> <code>details</code>.`)}
+        </ul>
+        <h3>יום 4 – גלריה</h3><ul>
+          ${li(`לפחות <b>${c.images}</b> תמונות באתר.`)}
+          ${li(`הלוגו (svg): הצורות ${c.shapes.map(s => SHAPE_HE[s]).join(" + ")}, ולפחות צורה אחת בצבע <b>${c.colorHe}</b>: <code>fill="${c.color}"</code>.`)}
+          ${li(c.iframe === "map" ? `ה-<code>iframe</code> שלכם: <b>מפה של Google Maps</b> של מקום שקשור לנושא.` : `ה-<code>iframe</code> שלכם: <b>סרטון YouTube</b> שקשור לנושא.`)}
+        </ul>
+        <h3>יום 5 – הטופס</h3><ul>
+          ${li(`הטופס: <b>${t.form}</b>.`)}
+          ${li(`<code>method="${c.method}"</code> ${c.method === "get" ? "(הנתונים יופיעו בכתובת הדף)" : "(הנתונים נשלחים \"במעטפה סגורה\")"}.`)}
+          ${li(`<b>${c.fieldsets}</b> קבוצות <code>fieldset</code>, לכל אחת <code>legend</code>.`)}
+          ${li(`חובה שיהיו ביניהם הסוגים: ${c.types.map(x => `<code>${x}</code>`).join(", ")}.`)}
+          ${li(`שדה <b>${c.pattern.field}</b> עם <code>pattern="${c.pattern.pattern}"</code> (לדוגמה: <span dir="ltr">${c.pattern.example}</span>).`)}
+        </ul></div>`;
+    }
+
+    // Personal checks, attached to the day they belong to. d = merged site, r = all source, P = pages, c = card
+    const PERSONAL = {
+      1: [
+        ["📇 קוד הכרטיס ב-footer של כל דף", (d, r, P, c) => everyPage(P, p => (p.doc.querySelector("footer")?.textContent || "").includes(c.code))],
+        ["📇 האתר על הנושא שלכם", (d, r, P, c) => [P.some(p => p.doc.title.includes(c.topic.key)), `שם הנושא (${c.topic.key}) לא מופיע באף title`]],
+      ],
+      2: [
+        ["📇 הישויות האישיות", (d, r, P, c) => { const miss = c.entities.filter(e => !r.includes(e.code)); return [!miss.length, miss.length ? `חסר: ${miss.map(e => e.code).join(" ")}` : ""]; }],
+      ],
+      3: [
+        ["📇 הרשימה הממוספרת האישית", (d, r, P, c) => [has(d, c.ol.sel), `צריך ${c.ol.code}`]],
+        ["📇 מספר המונחים ב-dl", (d, r, P, c) => { const m = Math.max(0, ...all(d, "dl").map(x => x.querySelectorAll("dt").length)); return [m >= c.dl, `נמצאו ${m}, צריך ${c.dl}`]; }],
+        ["📇 מספר שורות בטבלה", (d, r, P, c) => { const m = Math.max(0, ...all(d, "tbody").map(b => b.querySelectorAll("tr").length)); return [m >= c.tableRows, `נמצאו ${m}, צריך ${c.tableRows}`]; }],
+        ["📇 כותרת הטבלה המאוחדת", (d, r, P, c) => [all(d, "th[colspan]").some(th => th.textContent.includes(c.topic.group.split(" ")[0])), `צריך th עם colspan שכתוב בו "${c.topic.group}"`]],
+        ["📇 מספר השאלות הנפוצות", (d, r, P, c) => { const m = n(d, "details > summary"); return [m >= c.faq, `נמצאו ${m}, צריך ${c.faq}`]; }],
+      ],
+      4: [
+        ["📇 מספר התמונות", (d, r, P, c) => { const m = n(d, "img"); return [m >= c.images, `נמצאו ${m}, צריך ${c.images}`]; }],
+        ["📇 צורות הלוגו האישיות", (d, r, P, c) => [all(d, "header svg").some(s => c.shapes.every(sh => s.querySelector(sh))), `צריך: ${c.shapes.join(" + ")}`]],
+        ["📇 צבע הלוגו", (d, r, P, c) => [has(d, `header svg [fill="${c.color}" i]`), `צריך fill="${c.color}"`]],
+        ["📇 סוג ה-iframe", (d, r, P, c) => [all(d, "iframe[src]").some(f => c.iframe === "map" ? /google\.[a-z.]+\/maps/.test(f.src) : /youtube(-nocookie)?\.com\/embed/.test(f.src)), c.iframe === "map" ? "צריך מפה של Google Maps" : "צריך סרטון YouTube (embed)"]],
+      ],
+      5: [
+        ["📇 ה-method של הטופס", (d, r, P, c) => [all(d, "form").some(f => (f.getAttribute("method") || "").toLowerCase() === c.method), `צריך method="${c.method}"`]],
+        ["📇 מספר ה-fieldset", (d, r, P, c) => { const m = n(d, "form fieldset > legend"); return [m >= c.fieldsets, `נמצאו ${m}, צריך ${c.fieldsets}`]; }],
+        ["📇 סוגי השדות האישיים", (d, r, P, c) => { const miss = c.types.filter(t => !has(d, `input[type="${t}"]`)); return [!miss.length, miss.length ? `חסר: ${miss.join(", ")}` : ""]; }],
+        ["📇 ה-pattern האישי", (d, r, P, c) => [all(d, "input[pattern]").some(i => i.getAttribute("pattern") === c.pattern.pattern), `צריך pattern="${c.pattern.pattern}"`]],
+      ],
+    };
+
+    // ---- UI ----
+    const $ = s => document.querySelector(s);
+    const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+    function row(label, result) {
+      const [ok, detail] = Array.isArray(result) ? result : [!!result, ""];
+      return [ok, `<li class="${ok ? "ok" : "bad"}"><span class="mark" aria-hidden="true">${ok ? "✓" : "✗"}</span>
+        <span>${ok ? "" : "<span class='note'>(חסר) </span>"}${label}${detail && !ok ? ` <span class="note">· ${esc(detail)}</span>` : ""}</span></li>`];
+    }
+
+    function card(title, rows) {
+      const passed = rows.filter(r => r[0]).length;
+      const done = passed === rows.length ? " ✅" : "";
+      return `<section class="card"><h2>${title}${done}<small>${passed}/${rows.length}</small></h2><ul class="checks">${rows.map(r => r[1]).join("")}</ul></section>`;
+    }
+
+    function safe(fn) {
+      try { return fn(); } catch (e) { return [false, "שגיאה בבדיקה: " + e.message]; }
+    }
+
+    function run(pages) {
+      if (!pages.length) { $("#status").textContent = "לא נבחרו קבצים ולא הודבק קוד."; return; }
+      const parser = new DOMParser();
+      const P = pages.map(p => ({ name: p.name, raw: p.text, doc: parser.parseFromString(p.text, "text/html") }));
+      // Merge all pages into one document so content checks can look across the whole site
+      const d = parser.parseFromString("<!DOCTYPE html><html><head></head><body></body></html>", "text/html");
+      P.forEach(p => {
+        [...p.doc.head.childNodes].forEach(x => d.head.appendChild(d.importNode(x, true)));
+        const wrap = d.createElement("div"); wrap.dataset.page = p.name;
+        [...p.doc.body.childNodes].forEach(x => wrap.appendChild(d.importNode(x, true)));
+        d.body.appendChild(wrap);
+      });
+      const r = P.map(p => p.raw).join("\n");
+      const upTo = +$("#day").value;
+      let html = "", total = 0, passed = 0;
+      const add = (title, rows) => { total += rows.length; passed += rows.filter(x => x[0]).length; html += card(title, rows); };
+
+      P.forEach(p => add(`📄 ${esc(p.name)} · יום 1 – שלד הדף`, PAGE_CHECKS.map(([label, fn]) => row(label, safe(() => fn(p.doc, p.raw, p.name.toLowerCase()))))));
+      const c = makeCard($("#sid").value);
+      if (!c) html += `<section class="card"><p>⚠️ <b>לא הוכנס מספר זהות</b>, אז לא נבדקו הדרישות האישיות (📇) מהכרטיס. הכניסו אותו בשלב א.</p></section>`;
+      DAYS.filter(g => g.day <= upTo).forEach(g => {
+        const items = g.items.map(([label, fn]) => row(label, safe(() => fn(d, r, P))));
+        if (c) (PERSONAL[g.day] || []).forEach(([label, fn]) => items.push(row(label, safe(() => fn(d, r, P, c)))));
+        add(g.title, items);
+      });
+      if (upTo === 5) html += card("⭐ בונוס (לא חובה)", BONUS.map(([label, fn]) => row(label, safe(() => fn(d, r, P)))));
+
+      const pct = Math.round(passed / total * 100);
+      const msg = pct === 100
+        ? (upTo === 5 ? "🎉 הכל ירוק! עכשיו בדקו ב-W3C Validator וב-Lighthouse (הוראות ביום 5)." : `🎉 יום ${upTo} גמור! אפשר לעבור ליום ${upTo + 1}.`)
+        : "תקנו את השורות האדומות, שמרו, ולחצו שוב על \"בדיקה\".";
+      $("#results").innerHTML = `<section class="card"><p class="summary">${passed} מתוך ${total} בדיקות עברו (${pct}%)</p>
+        <div class="bar" role="img" aria-label="${pct} אחוז"><span style="width:${pct}%"></span></div>
+        <p>${msg}</p>
+        <p class="note">100% כאן לא אומר 100 בציון. הבודק רק סופר תגיות. המרצה בודק גם שהתגיות נבחרו לפי משמעות ושהתוכן אמיתי.</p></section>` + html;
+      $("#status").textContent = `נבדקו: ${P.map(p => p.name).join(", ")}` + (c ? ` · כרטיס ${c.code}` : "");
+    }
+
+    $("#run").addEventListener("click", async () => {
+      const files = [...$("#file").files];
+      const pages = await Promise.all(files.map(async f => ({ name: f.name, text: await f.text() })));
+      const pasted = $("#paste").value.trim();
+      if (pasted) pasted.split(/(?=<!doctype)/i).filter(x => x.trim()).forEach((text, i) => pages.push({ name: `קוד מודבק ${i + 1}`, text }));
+      run(pages);
+    });
+    $("#file").addEventListener("change", () => $("#run").click());
+    function showCard() {
+      const c = makeCard($("#sid").value);
+      $("#card").innerHTML = c ? cardHtml(c) : `<p class="note">הכניסו מספר זהות (לפחות 5 ספרות).</p>`;
+      if (c) try { localStorage.setItem("hw-sid", c.id); } catch (e) {}
+    }
+    $("#show-card").addEventListener("click", showCard);
+    $("#sid").addEventListener("keydown", e => { if (e.key === "Enter") showCard(); });
+    $("#print-card").addEventListener("click", () => { showCard(); window.print(); });
+    try { const saved = localStorage.getItem("hw-sid"); if (saved) { $("#sid").value = saved; showCard(); } } catch (e) {}
+
+    $("#day").addEventListener("change", () => { if ($("#results").innerHTML) $("#run").click(); });
+    $("#clear").addEventListener("click", () => {
+      $("#file").value = ""; $("#paste").value = ""; $("#results").innerHTML = ""; $("#status").textContent = "";
+    });
+  </script>
+</body>
+</html>

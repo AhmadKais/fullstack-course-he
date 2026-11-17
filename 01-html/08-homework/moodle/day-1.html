@@ -1,0 +1,284 @@
+<div dir="rtl" style="text-align:right;line-height:1.7;">
+<h1>1️⃣ יום 1 – השלד של 4 הדפים</h1>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p><strong>היום בונים:</strong> את ה"קירות" של <strong>כל 4 הדפים</strong>: ראש הדף, תפריט שמחבר ביניהם, כותרות וכותרת תחתונה.<br />
+<strong>זמן:</strong> כשעה וחצי · <strong>נקודות:</strong> 20 · <strong>חוזר על:</strong> מודול 1 + מודול 4 + מודול 6</p>
+</blockquote>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>📇 <strong>לפני שמתחילים:</strong> פתחו את <strong>📇 כרטיס אישי ובודק</strong> (הקובץ "כרטיס אישי ובודק" בקורס), הקלידו מספר זהות וקבלו את <strong>הכרטיס האישי</strong> שלכם.<br />
+האתר כולו הוא על <strong>הנושא שבכרטיס</strong>.</p>
+</blockquote>
+<p><strong>האסטרטגיה של היום:</strong> בונים את <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">index.html</code> עד הסוף, ורק אז <strong>מעתיקים</strong> את החלקים המשותפים לשאר הדפים.</p>
+<p><strong>בסוף היום כל דף ייראה כך בדפדפן</strong> (בלי עיצוב, זה תקין):</p>
+<pre style="direction:rtl;text-align:right;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code>דלג לתוכן הראשי
+חתולים – המדריך המלא                         ← שם האתר
+ • דף הבית  • המדריך  • גלריה  • צרו קשר       ← התפריט (זהה בכל הדפים)
+דף הבית                                      ← h1 (שונה בכל דף)
+פסקה קצרה על הדף...
+היכרות                                       ← h2
+...
+נכתב על ידי דנה כהן                          ← כותרת תחתונה (זהה בכל הדפים)
+© 2026 דנה כהן</code></pre>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>📌 <strong>בכל דפי ההוראות הדוגמאות הן על "חתולים".</strong> אתם כותבים על <strong>הנושא שלכם</strong>.<br />
+אל תעתיקו את הטקסט, העתיקו רק את <strong>המבנה</strong>.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h1>חלק א: בונים את <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">index.html</code> עד הסוף</h1>
+<h2>שלב 1: כותרת הלשונית ותיאור הדף (10 דקות)</h2>
+<p>פתחו את <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">index.html</code>. בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;head&gt;</code>:</p>
+<ol type="1">
+<li>ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;title&gt;</code>: מחקו את <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">TODO:</code> וכתבו את שם הדף ושם האתר.</li>
+<li>במקום ההערה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">TODO: meta name="description"</code>, כתבו <strong>משפט אחד</strong> שמתאר את הדף.</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb2-1"><span class="dt">&lt;</span><span class="kw">meta</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;description&quot;</span> <span class="er">content</span><span class="ot">=</span><span class="st">&quot;כל מה שצריך לדעת על חתולים: גזעים, אוכל, טיפים ושאלות נפוצות&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"><span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>דף הבית – חתולים<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>✅ <strong>בדיקה:</strong> שמרו ורעננו. בלשונית של הדפדפן מופיע השם שכתבתם?</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 2: קישור "דלג לתוכן" (5 דקות)</h2>
+<p>השורה <strong>הראשונה</strong> בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;body&gt;</code>. היא עוזרת לאנשים שמשתמשים רק במקלדת או בקורא מסך.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb3-1"><span class="dt">&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;#main&quot;</span><span class="dt">&gt;</span>דלג לתוכן הראשי<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <strong>למה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">#main</code>?</strong> הסימן <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">#</code> אומר "קפוץ לאלמנט שה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> שלו הוא <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">main</code>".<br />
+תסתכלו בקובץ: ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;main&gt;</code> כבר יש <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id="main"</code>. אל תמחקו אותו!</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 3: שם האתר והתפריט (20 דקות) ⭐ השלב הכי חשוב היום</h2>
+<p>בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;header&gt;</code>: שם האתר, ומתחתיו התפריט. התפריט הוא <strong>רשימה של קישורים לקבצים</strong> של הדפים האחרים:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb4-1"><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>חתולים – המדריך המלא<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb4-2"></span>
+<span id="cb4-3"><span class="dt">&lt;</span><span class="kw">nav</span> <span class="er">aria-label</span><span class="ot">=</span><span class="st">&quot;ניווט ראשי&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-4">  <span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb4-5">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;index.html&quot;</span> <span class="er">aria-current</span><span class="ot">=</span><span class="st">&quot;page&quot;</span><span class="dt">&gt;</span>דף הבית<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-6">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;guide.html&quot;</span><span class="dt">&gt;</span>המדריך<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-7">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;gallery.html&quot;</span><span class="dt">&gt;</span>גלריה<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-8">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;contact.html&quot;</span><span class="dt">&gt;</span>צרו קשר<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-9">  <span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb4-10"><span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <strong><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">href="guide.html"</code></strong> הוא <strong>נתיב יחסי</strong>: "הקובץ <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code> שנמצא באותה תיקייה כמוני".<br />
+לכן חשוב ש-4 הקבצים יהיו <strong>באותה תיקייה</strong>.</p>
+</blockquote>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <strong><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aria-current="page"</code></strong> אומר לקורא מסך "<strong>זה הדף שאתם נמצאים בו עכשיו</strong>".<br />
+הוא מופיע על <strong>קישור אחד בלבד</strong>: הקישור לדף הנוכחי. ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">index.html</code> – על "דף הבית".</p>
+</blockquote>
+<p>✅ <strong>בדיקה:</strong> לחצו על "המדריך". נפתח דף (עדיין כמעט ריק)? לחצו "אחורה" וחזרו.</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 4: הכותרת הראשית <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> ופסקה (10 דקות)</h2>
+<p><strong>בתחילת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;main&gt;</code></strong>, במקום ההערה של ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code>. ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> הוא <strong>שם הדף</strong>, ומתחתיו פסקה קצרה:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb5-1"><span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>דף הבית<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb5-2"><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>ברוכים הבאים לאתר על חתולים! כאן תמצאו מידע, תמונות וטיפים.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>⚠️ <strong>כלל זהב:</strong> בכל דף יש <strong><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> אחד בלבד</strong>. כל שאר הכותרות יהיו <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h3</code>...</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 5: אזור "היכרות" (20 דקות)</h2>
+<p>בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;section id="about"&gt;</code>: כותרת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code>, ו-<strong>2 פסקאות</strong> <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;p&gt;</code>. לפחות <strong>3 משפטים</strong> בכל אחת.<br />
+כתבו מה הנושא ולמה אתם אוהבים אותו.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb6-1"><span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>היכרות עם חתולים<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
+<span id="cb6-2"><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>חתולים חיים לצד בני אדם כבר אלפי שנים. ...<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb6-3"><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb6-4">  חתול שחור, חתול לבן,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb6-5">  כולם ישנים על הספה כאן.</span>
+<span id="cb6-6"><span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <strong><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;br&gt;</code></strong> = ירידת שורה <strong>בתוך</strong> אותה פסקה, רק כשהשורות שייכות יחד (שיר, כתובת).<br />
+❌ <strong>לא</strong> משתמשים ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;br&gt;&lt;br&gt;&lt;br&gt;</code> כדי "לעשות רווח". רווחים זה תפקיד של CSS.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 6: הכותרת התחתונה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">footer</code> (10 דקות)</h2>
+<p>בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;footer&gt;</code>, במקום ההערה של יום 1:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb7-1"><span class="dt">&lt;</span><span class="kw">address</span><span class="dt">&gt;</span></span>
+<span id="cb7-2">  נכתב על ידי דנה כהן<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb7-3">  תל אביב, ישראל</span>
+<span id="cb7-4"><span class="dt">&lt;/</span><span class="kw">address</span><span class="dt">&gt;</span></span>
+<span id="cb7-5"><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span><span class="dv">&amp;copy;</span> 2026 דנה כהן. כל הזכויות שמורות.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb7-6"><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>קוד כרטיס: K7QX<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>📇 <strong>מהכרטיס שלכם:</strong> במקום <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">K7QX</code>, כתבו את <strong>קוד הכרטיס שלכם</strong> (4 תווים, למעלה בכרטיס).<br />
+הקוד הזה יופיע ב-footer של <strong>כל 4 הדפים</strong>. כך המרצה יודע שזה האתר שלכם.</p>
+</blockquote>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&amp;copy;</code> הוא <strong>ישות</strong>: קוד מיוחד שהדפדפן מציג כסימן ©. נלמד עוד מחר.<br />
+🧠 <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;address&gt;</code> מיועד לפרטי קשר של <strong>מי שכתב את האתר</strong>. כתבו את השם שלכם.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h1>חלק ב: מעתיקים לשאר 3 הדפים</h1>
+<h2>שלב 7: העתק-הדבק (20 דקות)</h2>
+<p>עכשיו פותחים את <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">gallery.html</code> ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">contact.html</code>, <strong>אחד אחרי השני</strong>, ובכל אחד:</p>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">מה</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">מעתיקים כמו שהוא?</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">מה משנים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">meta description</code> + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">title</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">❌</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><strong>כל דף מקבל תיאור וכותרת משלו</strong>: "המדריך – חתולים"</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">קישור "דלג לתוכן"</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">✅</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כלום</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">שם האתר + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">nav</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">✅</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><strong>מזיזים את <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aria-current="page"</code></strong> לקישור של הדף הנוכחי</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> + פסקה</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">❌</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;h1&gt;המדריך&lt;/h1&gt;</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;h1&gt;גלריה&lt;/h1&gt;</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;h1&gt;צרו קשר&lt;/h1&gt;</code> + פסקה קצרה</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">footer</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">✅</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כלום</td>
+</tr>
+</tbody>
+</table>
+<p><strong>דוגמה: התפריט בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code>.</strong> שימו לב איפה עכשיו נמצא <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aria-current</code>:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb8-1"><span class="dt">&lt;</span><span class="kw">nav</span> <span class="er">aria-label</span><span class="ot">=</span><span class="st">&quot;ניווט ראשי&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb8-2">  <span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb8-3">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;index.html&quot;</span><span class="dt">&gt;</span>דף הבית<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-4">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;guide.html&quot;</span> <span class="er">aria-current</span><span class="ot">=</span><span class="st">&quot;page&quot;</span><span class="dt">&gt;</span>המדריך<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-5">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;gallery.html&quot;</span><span class="dt">&gt;</span>גלריה<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-6">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;contact.html&quot;</span><span class="dt">&gt;</span>צרו קשר<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-7">  <span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb8-8"><span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 8: כותרת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code> לכל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">section</code> (10 דקות)</h2>
+<p>בכל דף יש כבר <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;section&gt;</code> עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code>. לכל אחד תנו <strong>כותרת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code></strong> כשורה הראשונה:</p>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">דף</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> של ה-section</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">כותרת לדוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">lists</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">מה חשוב לדעת</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">table</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">השוואת גזעים</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">faq</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">שאלות נפוצות</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">gallery.html</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">photos</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">תמונות</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">gallery.html</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">media</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">סרטונים וצלילים</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">contact.html</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">join</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הצטרפו למועדון</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb9"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb9-1"><span class="dt">&lt;</span><span class="kw">section</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;lists&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-2">  <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>מה חשוב לדעת<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
+<span id="cb9-3">  ...</span>
+<span id="cb9-4"><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>⚠️ <strong>לא מוחקים</strong> את ההערות <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">TODO</code> של הימים הבאים. כותבים <strong>מתחת</strong> להן או מעליהן.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 9: קו מפריד <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">hr</code> והערה (5 דקות)</h2>
+<ol type="1">
+<li>ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code> יש הערה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">TODO: hr</code> בין <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">lists</code> ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">table</code>. שימו שם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;hr&gt;</code> ("כאן מתחיל נושא חדש").</li>
+<li>הוסיפו <strong>הערת HTML אחת</strong> משלכם, באיזה דף שתרצו, שמסבירה חלק בקוד:</li>
+</ol>
+<div class="sourceCode" id="cb10"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb10-1"><span class="co">&lt;!-- כאן מתחיל האזור של הטבלה --&gt;</span></span></code></pre></div>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>✅ בדיקת "סיבוב באתר"</h2>
+<p>פתחו את <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">index.html</code> בדפדפן ו<strong>עברו על כל הדפים רק דרך התפריט</strong>:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />מכל דף אפשר להגיע לכל אחד מ-3 הדפים האחרים?</label></li>
+<li><label><input type="checkbox" />בכל דף ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> שונה, והלשונית מראה כותרת אחרת?</label></li>
+<li><label><input type="checkbox" />התפריט והכותרת התחתונה <strong>זהים</strong> בכל הדפים?</label></li>
+</ul>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>🚨 טעויות נפוצות היום</h2>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">הטעות</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">איך מתקנים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">לחצתי על קישור ויצא "File not found"</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">השם ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">href</code> לא זהה לשם הקובץ. בדקו אותיות, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">.html</code>, ושכל הקבצים באותה תיקייה.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aria-current</code> על אותו קישור בכל הדפים</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">בכל דף הוא עובר לקישור <strong>של אותו דף</strong>.</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">יש שני <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> בדף</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">שם האתר ב-header הוא <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">p</code>, לא <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code>. ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> היחיד הוא שם הדף, בתחילת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">main</code>.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">שכחתי לשנות <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">title</code> בדף שהעתקתי</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כל דף – <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">title</code> ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">description</code> משלו.</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הדף מופיע משמאל לימין</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">בשורה השנייה בקובץ חייב להיות <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;html lang="he" dir="rtl"&gt;</code>.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">עברית מופיעה כ-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">×ž×—×</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">חסר <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;meta charset="UTF-8"&gt;</code>, או שהקובץ לא נשמר כ-UTF-8.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>נתקעתם?</strong> תסתכלו על התרגילים מהכיתה:<br />
+<strong>מודול 1 – תרגיל 4</strong> (תיקיית התרגילים של מודול 1, קובץ ex4) ·<br />
+<strong>מודול 4 – תרגיל 2 (אתר מרובה דפים)</strong> (תיקיית התרגילים של מודול 4, קובץ ex2) ·<br />
+<strong>מודול 6 – תרגיל 2</strong> (תיקיית התרגילים של מודול 6, קובץ ex2)</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>✅ רשימת בדיקה – יום 1</h2>
+<p>פתחו את <strong>📇 כרטיס אישי ובודק</strong> (הקובץ "כרטיס אישי ובודק" בקורס), הקלידו מספר זהות, בחרו את <strong>4 הקבצים יחד</strong> ואת <strong>יום 1</strong>. כל השורות צריכות להיות ירוקות.</p>
+<p><strong>בכל אחד מ-4 הדפים:</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;title&gt;</code> ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;meta name="description"&gt;</code> משלו</label></li>
+<li><label><input type="checkbox" />קישור "דלג לתוכן" הוא הדבר הראשון ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;body&gt;</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">nav</code> עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aria-label</code> וקישורים ל-4 הדפים</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aria-current="page"</code> על הקישור של הדף הנוכחי</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> <strong>אחד</strong> בלבד, בתחילת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">main</code></label></li>
+<li><label><input type="checkbox" />לכל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">section</code> יש <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">footer</code> עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;address&gt;</code> ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&amp;copy;</code></label></li>
+<li><label><input type="checkbox" />📇 קוד הכרטיס שלכם ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">footer</code></label></li>
+</ul>
+<p><strong>באתר כולו:</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />📇 האתר על הנושא מהכרטיס, ושם הנושא מופיע ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">title</code></label></li>
+<li><label><input type="checkbox" />2 פסקאות היכרות ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">index.html</code>, עם תוכן אמיתי שלכם</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;br&gt;</code> (במקום הגיוני) ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;hr&gt;</code> אחד</label></li>
+<li><label><input type="checkbox" />הערת HTML אחת שכתבתם</label></li>
+</ul>
+<p><strong>איך מחלקים את 20 הנקודות:</strong> שלד ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">head</code> בכל הדפים (5) · תפריט וקישורים שעובדים (6) · כותרות ואזורים סמנטיים (5) · תוכן אמיתי (4)</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+</div>

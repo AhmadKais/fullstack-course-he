@@ -1,0 +1,302 @@
+<div dir="rtl" style="text-align:right;line-height:1.7;">
+<h1>3️⃣ יום 3 – רשימות, טבלה ושאלות נפוצות</h1>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p><strong>היום בונים:</strong> את דף <strong>המדריך</strong> (<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code>): תוכן עניינים, רשימות, טבלה, שאלות נפוצות ותיבת "הידעת?" בצד.<br />
+<strong>זמן:</strong> כשעה וחצי · <strong>נקודות:</strong> 20 · <strong>חוזר על:</strong> מודול 3 + מודול 4 + מודול 6</p>
+</blockquote>
+<p>📂 <strong>עובדים היום רק בקובץ <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code>.</strong></p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 0: תוכן עניינים עם קישורי עוגן (10 דקות)</h2>
+<p>בתחילת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;main&gt;</code>, מתחת ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h1</code> ולפסקה, במקום ההערה של יום 3. אלה קישורים <strong>לחלקים בתוך אותו דף</strong>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb1-1"><span class="dt">&lt;</span><span class="kw">nav</span> <span class="er">aria-label</span><span class="ot">=</span><span class="st">&quot;תוכן העניינים&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb1-2">  <span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb1-3">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;#lists&quot;</span><span class="dt">&gt;</span>מה חשוב לדעת<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb1-4">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;#table&quot;</span><span class="dt">&gt;</span>השוואת גזעים<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb1-5">    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;#faq&quot;</span><span class="dt">&gt;</span>שאלות נפוצות<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb1-6">  <span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb1-7"><span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">href="#table"</code> = "קפוץ לאלמנט עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id="table"</code> <strong>בדף הזה</strong>". ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> כבר קיימים בקובץ.<br />
+🧠 יש לנו עכשיו <strong>שני</strong> <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">nav</code> בדף, ולכן לכל אחד <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aria-label</code> אחר: "ניווט ראשי" ו"תוכן העניינים".</p>
+</blockquote>
+<p>✅ <strong>בדיקה:</strong> הקטינו את החלון ולחצו על "שאלות נפוצות". הדף קפץ למטה?</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 1: רשימה רגילה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">ul</code> (10 דקות)</h2>
+<p>בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;section id="lists"&gt;</code>, מתחת ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code>. רשימה <strong>בלי סדר</strong> (הסדר לא משנה), לפחות <strong>4 פריטים</strong>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb2-1"><span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>מה חתול צריך בבית<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb2-3">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>קערת מים וקערת אוכל<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-4">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>ארגז חול<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-5">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>עמוד גירוד<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-6">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>מקום שקט לישון<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-7"><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 2: רשימה ממוספרת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">ol</code> (10 דקות)</h2>
+<p>כשהסדר <strong>כן</strong> חשוב: שלבים, דירוג, מתכון. <strong>חובה</strong> להוסיף תכונה:</p>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>📇 <strong>מהכרטיס שלכם:</strong> כתוב בדיוק <strong>איזו</strong> תכונה לשים (למשל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ol type="I"&gt;</code> או <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ol start="5"&gt;</code>). השתמשו <strong>בה</strong>.</p>
+</blockquote>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">תכונה</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">מה היא עושה</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">reversed</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">סופרת אחורה: 5, 4, 3...</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">מצעד "5 הכי טובים"</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">start="3"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">מתחילה ממספר אחר</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">המשך של רשימה</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">type="A"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">אותיות במקום מספרים</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">A</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">a</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">I</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">i</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb3-1"><span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>5 הגזעים הכי פופולריים<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
+<span id="cb3-2"><span class="dt">&lt;</span><span class="kw">ol</span> <span class="er">reversed</span><span class="dt">&gt;</span></span>
+<span id="cb3-3">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>מיין קון<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb3-4">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>בריטי קצר שיער<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb3-5">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>סיאמי<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb3-6">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>בנגלי<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb3-7">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>פרסי<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb3-8"><span class="dt">&lt;/</span><span class="kw">ol</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 3: רשימה מקוננת (15 דקות)</h2>
+<p>רשימה <strong>בתוך</strong> פריט של רשימה אחרת. שימו לב איפה ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ul&gt;</code> הפנימי נמצא:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb4-1"><span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>סוגי אוכל<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
+<span id="cb4-2"><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb4-3">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>אוכל יבש</span>
+<span id="cb4-4">    <span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb4-5">      <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>לגורים<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-6">      <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>לחתולים בוגרים<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-7">    <span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb4-8">  <span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-9">  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>אוכל רטוב<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb4-10"><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>⚠️ <strong>הטעות הכי נפוצה:</strong> לשים את ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ul&gt;</code> הפנימי <strong>אחרי</strong> <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;/li&gt;</code>.<br />
+הוא חייב להיות <strong>בתוך</strong> ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;li&gt;</code>, לפני ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;/li&gt;</code> שסוגר אותו.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 4: מילון מונחים <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">dl</code> (10 דקות)</h2>
+<p><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">dt</code> = המונח. <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">dd</code> = ההסבר. מונחים מהנושא שלכם (📇 <strong>כמה מונחים</strong> – כתוב בכרטיס):</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb5-1"><span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>מילון קטן<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
+<span id="cb5-2"><span class="dt">&lt;</span><span class="kw">dl</span><span class="dt">&gt;</span></span>
+<span id="cb5-3">  <span class="dt">&lt;</span><span class="kw">dt</span><span class="dt">&gt;</span>גור<span class="dt">&lt;/</span><span class="kw">dt</span><span class="dt">&gt;</span></span>
+<span id="cb5-4">  <span class="dt">&lt;</span><span class="kw">dd</span><span class="dt">&gt;</span>חתול צעיר, עד גיל שנה.<span class="dt">&lt;/</span><span class="kw">dd</span><span class="dt">&gt;</span></span>
+<span id="cb5-5"></span>
+<span id="cb5-6">  <span class="dt">&lt;</span><span class="kw">dt</span><span class="dt">&gt;</span>גרגור<span class="dt">&lt;/</span><span class="kw">dt</span><span class="dt">&gt;</span></span>
+<span id="cb5-7">  <span class="dt">&lt;</span><span class="kw">dd</span><span class="dt">&gt;</span>הצליל שחתול משמיע כשהוא רגוע.<span class="dt">&lt;/</span><span class="kw">dd</span><span class="dt">&gt;</span></span>
+<span id="cb5-8"></span>
+<span id="cb5-9">  <span class="dt">&lt;</span><span class="kw">dt</span><span class="dt">&gt;</span>עיקור<span class="dt">&lt;/</span><span class="kw">dt</span><span class="dt">&gt;</span></span>
+<span id="cb5-10">  <span class="dt">&lt;</span><span class="kw">dd</span><span class="dt">&gt;</span>ניתוח שמונע המלטות.<span class="dt">&lt;/</span><span class="kw">dd</span><span class="dt">&gt;</span></span>
+<span id="cb5-11"><span class="dt">&lt;/</span><span class="kw">dl</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 5: הטבלה (30 דקות) ⭐ השלב הכי חשוב היום</h2>
+<p>בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;section id="table"&gt;</code>, מתחת ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code>.<br />
+קודם <strong>העתיקו את הדוגמה כמו שהיא</strong> לקובץ ובדקו שהיא נראית טוב בדפדפן.<br />
+<strong>רק אחר כך</strong> החליפו את התוכן בנתונים של הנושא שלכם.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb6-1"><span class="dt">&lt;</span><span class="kw">table</span><span class="dt">&gt;</span></span>
+<span id="cb6-2">  <span class="dt">&lt;</span><span class="kw">caption</span><span class="dt">&gt;</span>משקל ממוצע של גזעי חתולים (בק&quot;ג)<span class="dt">&lt;/</span><span class="kw">caption</span><span class="dt">&gt;</span></span>
+<span id="cb6-3">  <span class="dt">&lt;</span><span class="kw">thead</span><span class="dt">&gt;</span></span>
+<span id="cb6-4">    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-5">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;col&quot;</span> <span class="er">rowspan</span><span class="ot">=</span><span class="st">&quot;2&quot;</span><span class="dt">&gt;</span>גזע<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-6">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;col&quot;</span> <span class="er">rowspan</span><span class="ot">=</span><span class="st">&quot;2&quot;</span><span class="dt">&gt;</span>ארץ מוצא<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-7">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;colgroup&quot;</span> <span class="er">colspan</span><span class="ot">=</span><span class="st">&quot;2&quot;</span><span class="dt">&gt;</span>משקל<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-8">    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-9">    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-10">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;col&quot;</span><span class="dt">&gt;</span>זכר<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-11">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;col&quot;</span><span class="dt">&gt;</span>נקבה<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-12">    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-13">  <span class="dt">&lt;/</span><span class="kw">thead</span><span class="dt">&gt;</span></span>
+<span id="cb6-14">  <span class="dt">&lt;</span><span class="kw">tbody</span><span class="dt">&gt;</span></span>
+<span id="cb6-15">    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-16">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;row&quot;</span><span class="dt">&gt;</span>מיין קון<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-17">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>ארה&quot;ב<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-18">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>8<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-19">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>5<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-20">    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-21">    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-22">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;row&quot;</span><span class="dt">&gt;</span>סיאמי<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-23">      <span class="dt">&lt;</span><span class="kw">td</span> <span class="er">rowspan</span><span class="ot">=</span><span class="st">&quot;2&quot;</span><span class="dt">&gt;</span>תאילנד<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-24">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>5<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-25">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>4<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-26">    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-27">    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-28">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;row&quot;</span><span class="dt">&gt;</span>קוראט<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-29">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>4<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-30">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>3<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-31">    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-32">    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-33">      <span class="dt">&lt;</span><span class="kw">th</span> <span class="er">scope</span><span class="ot">=</span><span class="st">&quot;row&quot;</span><span class="dt">&gt;</span>פרסי<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb6-34">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>איראן<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-35">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>6<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-36">      <span class="dt">&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>4<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-37">    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-38">  <span class="dt">&lt;/</span><span class="kw">tbody</span><span class="dt">&gt;</span></span>
+<span id="cb6-39">  <span class="dt">&lt;</span><span class="kw">tfoot</span><span class="dt">&gt;</span></span>
+<span id="cb6-40">    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-41">      <span class="dt">&lt;</span><span class="kw">td</span> <span class="er">colspan</span><span class="ot">=</span><span class="st">&quot;4&quot;</span><span class="dt">&gt;</span>מקור: אתרי מגדלים, 2026<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;</span></span>
+<span id="cb6-42">    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb6-43">  <span class="dt">&lt;/</span><span class="kw">tfoot</span><span class="dt">&gt;</span></span>
+<span id="cb6-44"><span class="dt">&lt;/</span><span class="kw">table</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>מה כל חלק עושה:</strong></p>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">חלק</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">תפקיד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;caption&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הכותרת של הטבלה. <strong>הדבר הראשון</strong> בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;table&gt;</code>.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;thead&gt;</code> / <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;tbody&gt;</code> / <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;tfoot&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ראש / גוף / תחתית הטבלה</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col"&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כותרת של <strong>עמודה</strong></td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="row"&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כותרת של <strong>שורה</strong></td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">colspan="2"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">התא תופס <strong>2 עמודות</strong> (לרוחב)</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">rowspan="2"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">התא תופס <strong>2 שורות</strong> (לגובה)</td>
+</tr>
+</tbody>
+</table>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧮 <strong>איך לא להתבלבל במיזוג:</strong> כשתא תופס 2 שורות עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">rowspan="2"</code>, בשורה <strong>שמתחתיו</strong> כותבים תא <strong>אחד פחות</strong>.<br />
+תראו בדוגמה: בשורה של "קוראט" יש רק 2 תאי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">td</code>, כי "תאילנד" מלמעלה כבר תופס את המקום.</p>
+</blockquote>
+<p><strong>הטבלה שלכם חייבת:</strong> <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">colspan</code> אחד ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">rowspan</code> אחד.</p>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>📇 <strong>מהכרטיס שלכם:</strong> כתוב <strong>על מה הטבלה שלכם</strong>: מה כל שורה, מה בעמודה השנייה (שם שמים <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">rowspan</code>),<br />
+מה הכותרת המאוחדת (<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">colspan="2"</code>) ומה שתי העמודות שמתחתיה, וגם <strong>כמה שורות</strong> לפחות.</p>
+<p><strong>כך מתרגמים את הכרטיס לטבלה.</strong> נניח שבכרטיס כתוב: שורה = <strong>אתר</strong>, עמודה שנייה = <strong>תקופה</strong>, כותרת מאוחדת = <strong>מחיר כניסה</strong> (מבוגר | ילד).<br />
+פשוט מחליפים את המילים בדוגמה של החתולים:</p>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">בדוגמה של החתולים</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">אצלכם</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col" rowspan="2"&gt;גזע&lt;/th&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col" rowspan="2"&gt;אתר&lt;/th&gt;</code></td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col" rowspan="2"&gt;ארץ מוצא&lt;/th&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col" rowspan="2"&gt;תקופה&lt;/th&gt;</code></td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="colgroup" colspan="2"&gt;משקל&lt;/th&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="colgroup" colspan="2"&gt;מחיר כניסה&lt;/th&gt;</code></td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col"&gt;זכר&lt;/th&gt;</code> + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col"&gt;נקבה&lt;/th&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col"&gt;מבוגר&lt;/th&gt;</code> + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;th scope="col"&gt;ילד&lt;/th&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 6: שאלות נפוצות עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">details</code> (10 דקות)</h2>
+<p>בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;section id="faq"&gt;</code>, מתחת ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code>. <strong>לפחות 3 שאלות</strong> (📇 בכרטיס כתוב כמה בדיוק). בדפדפן הן נפתחות ונסגרות בלחיצה, בלי JavaScript!</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb7-1"><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb7-2">  <span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>כמה שנים חתול חי?<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb7-3">  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>חתול בית חי בדרך כלל 12–18 שנים.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb7-4"><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb7-5"></span>
+<span id="cb7-6"><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb7-7">  <span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>האם חתולים אוהבים מים?<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb7-8">  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>רובם לא, אבל יש גזעים שדווקא כן.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb7-9"><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;summary&gt;</code> = מה שרואים כשהשאלה סגורה. כל השאר מופיע רק אחרי לחיצה.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 7: תיבת "הידעת?" עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aside</code> (5 דקות)</h2>
+<p><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aside</code> הוא תוכן <strong>צדדי</strong>: מעניין, אבל הדף מובן גם בלעדיו.<br />
+ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">guide.html</code>, כתבו אותו <strong>מתחת</strong> ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;/main&gt;</code> ומעל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;footer&gt;</code> (יש שם הערה של יום 3):</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb8-1"><span class="dt">&lt;</span><span class="kw">aside</span><span class="dt">&gt;</span></span>
+<span id="cb8-2">  <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>הידעת?<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
+<span id="cb8-3">  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>לחתולים יש 32 שרירים בכל אוזן.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb8-4"><span class="dt">&lt;/</span><span class="kw">aside</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>🚨 טעויות נפוצות היום</h2>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">הטעות</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">איך מתקנים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הטבלה "זזה", יש תא שבולט החוצה</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ספרו תאים בכל שורה. עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">rowspan</code> – בשורה שמתחת יש תא אחד פחות.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;caption&gt;</code> באמצע הטבלה</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הזיזו אותו לשורה הראשונה אחרי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;table&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כתבתי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;li&gt;</code> בלי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ul&gt;</code> מסביב</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;li&gt;</code> חייב להיות בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ul&gt;</code> או <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ol&gt;</code>.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;ul&gt;</code> המקונן אחרי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;/li&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הכניסו אותו <strong>לפני</strong> ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;/li&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ה-aside בתוך main</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הזיזו אותו אחרי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;/main&gt;</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>נתקעתם?</strong><br />
+<strong>מודול 3 – תרגיל 2</strong> (תיקיית התרגילים של מודול 3, קובץ ex2) ·<br />
+<strong>מודול 3 – תרגיל 4</strong> (תיקיית התרגילים של מודול 3, קובץ ex4) ·<br />
+<strong>מודול 3 – תרגיל 5</strong> (תיקיית התרגילים של מודול 3, קובץ ex5)</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>✅ רשימת בדיקה – יום 3</h2>
+<p>בודקים ב-<strong>📇 כרטיס אישי ובודק</strong> (הקובץ "כרטיס אישי ובודק" בקורס): 4 הקבצים, <strong>יום 3</strong>. ימים 1 ו-2 עדיין ירוקים?</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">nav</code> של תוכן עניינים עם 3 קישורי עוגן שעובדים</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">ul</code> עם 4 פריטים לפחות</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">ol</code> עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">reversed</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">start</code> או <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">type</code></label></li>
+<li><label><input type="checkbox" />רשימה מקוננת (רשימה בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">li</code>)</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">dl</code> עם 3 מונחים לפחות</label></li>
+<li><label><input type="checkbox" />טבלה עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">caption</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">thead</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">tbody</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">tfoot</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">th</code> עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">scope</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">colspan</code> אחד ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">rowspan</code> אחד, והטבלה <strong>לא שבורה</strong> בדפדפן</label></li>
+<li><label><input type="checkbox" />3 שאלות <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">details</code> + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">summary</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">aside</code> עם כותרת</label></li>
+<li><label><input type="checkbox" />📇 ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">ol</code>, מספר המונחים, הטבלה ומספר השאלות – <strong>לפי הכרטיס</strong></label></li>
+</ul>
+<p><strong>איך מחלקים את 20 הנקודות:</strong> תוכן עניינים (2) · 4 סוגי רשימות (5) · טבלה מלאה ותקינה (8) · שאלות נפוצות (3) · aside (2)</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+</div>

@@ -1,0 +1,352 @@
+<div dir="rtl" style="text-align:right;line-height:1.7;">
+<h1>5️⃣ יום 5 – טופס הרשמה, בדיקה סופית והגשה</h1>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p><strong>היום בונים:</strong> טופס "הצטרפו למועדון" עם 10 שדות בדף <strong>צרו קשר</strong> (<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">contact.html</code>), ואז בודקים את כל האתר ומגישים.<br />
+<strong>זמן:</strong> כשעה וחצי · <strong>נקודות:</strong> 20 · <strong>חוזר על:</strong> מודול 5</p>
+</blockquote>
+<p><strong>הטופס ייראה בערך כך:</strong></p>
+<pre style="direction:rtl;text-align:right;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code>הצטרפו למועדון
+┌ פרטים אישיים ─────────────┐
+│ שם מלא:    [__________]   │
+│ אימייל:    [__________]   │
+│ טלפון:     [__________]   │
+│ סיסמה:     [__________]   │
+│ תאריך לידה: [__/__/____]  │
+└───────────────────────────┘
+┌ ההעדפות שלי ──────────────┐
+│ רמה: ○ מתחיל ○ מתקדם      │
+│ ...                       │
+└───────────────────────────┘
+[שליחה] [ניקוי]</code></pre>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 1: המעטפת של הטופס (5 דקות)</h2>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>📇 <strong>מהכרטיס שלכם:</strong> כתוב <strong>מה הטופס</strong> (למשל "הרשמה לסיור מודרך"). זו תהיה הכותרת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code> של האזור, וכל השדות צריכים להתאים לה.<br />
+כתוב גם אם ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">method</code> הוא <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">get</code> או <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">post</code>. בדוגמה למטה כתוב <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">post</code> – <strong>שנו לפי הכרטיס</strong>.</p>
+</blockquote>
+<p>📂 <strong>עובדים היום בקובץ <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">contact.html</code>.</strong> בתוך <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;section id="join"&gt;</code>, מתחת ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">h2</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb2-1"><span class="dt">&lt;</span><span class="kw">form</span> <span class="er">action</span><span class="ot">=</span><span class="st">&quot;https://httpbin.org/post&quot;</span> <span class="er">method</span><span class="ot">=</span><span class="st">&quot;post&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"></span>
+<span id="cb2-3">  <span class="co">&lt;!-- כאן יבואו שתי קבוצות השדות --&gt;</span></span>
+<span id="cb2-4"></span>
+<span id="cb2-5">  <span class="dt">&lt;</span><span class="kw">button</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;submit&quot;</span><span class="dt">&gt;</span>שליחה<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb2-6">  <span class="dt">&lt;</span><span class="kw">button</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;reset&quot;</span><span class="dt">&gt;</span>ניקוי<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb2-7"><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">action</code> = <strong>לאן</strong> הנתונים נשלחים. <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">httpbin.org</code> הוא אתר בדיקות שמחזיר לכם את מה ששלחתם.<br />
+<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">method="post"</code> = שולחים "במעטפה סגורה", לא בכתובת הדף.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 2: הנוסחה של כל שדה (קראו לפני שממשיכים!)</h2>
+<p><strong>כל</strong> שדה בטופס בנוי מאותם 3 חלקים:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb3-1"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;full-name&quot;</span><span class="dt">&gt;</span>שם מלא:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb3-2"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;text&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;full-name&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;full-name&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-3"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span></code></pre></div>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">חלק</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;label for="X"&gt;</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הטקסט שליד השדה</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id="X"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><strong>חייב להיות זהה</strong> ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">for</code>. כך לחיצה על הטקסט מכניסה לשדה.</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">name="X"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">השם שבו השדה נשלח לשרת. בלי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">name</code> – השדה <strong>לא נשלח</strong>!</td>
+</tr>
+</tbody>
+</table>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>💡 <strong>טריק:</strong> תנו ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">for</code>, ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> ול-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">name</code> את <strong>אותו שם</strong>. כך לא תתבלבלו.<br />
+✅ <strong>בדיקה אחרי כל שדה:</strong> לחצו על הטקסט של ה-label. הסמן קפץ לתוך השדה? מצוין.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 3: קבוצה 1 – פרטים אישיים (25 דקות)</h2>
+<p>עטפו את השדות ב-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;fieldset&gt;</code> עם כותרת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">&lt;legend&gt;</code>. בנו את <strong>5 השדות</strong> האלה, לפי הסדר:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb4-1"><span class="dt">&lt;</span><span class="kw">fieldset</span><span class="dt">&gt;</span></span>
+<span id="cb4-2">  <span class="dt">&lt;</span><span class="kw">legend</span><span class="dt">&gt;</span>פרטים אישיים<span class="dt">&lt;/</span><span class="kw">legend</span><span class="dt">&gt;</span></span>
+<span id="cb4-3"></span>
+<span id="cb4-4">  <span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;full-name&quot;</span><span class="dt">&gt;</span>שם מלא:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb4-5">  <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;text&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;full-name&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;full-name&quot;</span> <span class="er">autocomplete</span><span class="ot">=</span><span class="st">&quot;name&quot;</span></span>
+<span id="cb4-6"><span class="ot">         required</span> <span class="er">minlength</span><span class="ot">=</span><span class="st">&quot;2&quot;</span> <span class="er">maxlength</span><span class="ot">=</span><span class="st">&quot;40&quot;</span> <span class="er">placeholder</span><span class="ot">=</span><span class="st">&quot;למשל: דנה כהן&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-7">  <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb4-8"></span>
+<span id="cb4-9">  <span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;email&quot;</span><span class="dt">&gt;</span>אימייל:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb4-10">  <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;email&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;email&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;email&quot;</span> <span class="er">autocomplete</span><span class="ot">=</span><span class="st">&quot;email&quot;</span> <span class="er">required</span> <span class="er">placeholder</span><span class="ot">=</span><span class="st">&quot;name@example.com&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-11">  <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb4-12"></span>
+<span id="cb4-13">  <span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;phone&quot;</span><span class="dt">&gt;</span>טלפון נייד:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb4-14">  <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;tel&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;phone&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;phone&quot;</span> <span class="er">autocomplete</span><span class="ot">=</span><span class="st">&quot;tel&quot;</span></span>
+<span id="cb4-15"><span class="ot">         pattern=</span><span class="st">&quot;05[0-9]{8}&quot;</span> <span class="er">placeholder</span><span class="ot">=</span><span class="st">&quot;0501234567&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-16">  <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb4-17"></span>
+<span id="cb4-18">  <span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;password&quot;</span><span class="dt">&gt;</span>סיסמה:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb4-19">  <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;password&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;password&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;password&quot;</span> <span class="er">autocomplete</span><span class="ot">=</span><span class="st">&quot;new-password&quot;</span> <span class="er">required</span> <span class="er">minlength</span><span class="ot">=</span><span class="st">&quot;8&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-20">  <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb4-21"></span>
+<span id="cb4-22">  <span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;birthday&quot;</span><span class="dt">&gt;</span>תאריך לידה:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb4-23">  <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;date&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;birthday&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;birthday&quot;</span> <span class="er">min</span><span class="ot">=</span><span class="st">&quot;1940-01-01&quot;</span> <span class="er">max</span><span class="ot">=</span><span class="st">&quot;2015-12-31&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-24"><span class="dt">&lt;/</span><span class="kw">fieldset</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>מה כל תכונת ולידציה עושה:</strong></p>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">תכונה</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">המשמעות</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">מה קורה כשטועים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">required</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">חובה למלא</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">"Please fill out this field"</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">minlength="2"</code> / <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">maxlength="40"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">מינימום / מקסימום <strong>תווים</strong></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">לא מאפשר לשלוח</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">min</code> / <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">max</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ערך מינימלי / מקסימלי (מספר, תאריך)</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">לא מאפשר לשלוח</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">pattern="05[0-9]{8}"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">"05" ואחריו בדיוק 8 ספרות</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">"Please match the requested format"</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">placeholder</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">טקסט דוגמה אפור בתוך השדה</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">–</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">autocomplete</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">הדפדפן מציע למלא לבד (שם, מייל, טלפון ששמורים אצלו)</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">–</td>
+</tr>
+</tbody>
+</table>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 4: קבוצה 2 – ההעדפות שלי (35 דקות)</h2>
+<p><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">fieldset</code> <strong>שני</strong>, עם <strong>5 סוגי שדות</strong> נוספים. שנו את התוכן כך שיתאים לנושא שלכם:</p>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>📇 <strong>מהכרטיס שלכם:</strong> <strong>4 סוגי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">input</code> שחייבים להיות</strong> (למשל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">url</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">time</code>). אם אחד מהם לא מופיע בדוגמאות כאן – הוסיפו אותו באותה נוסחה בדיוק:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb5-1"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;website&quot;</span><span class="dt">&gt;</span>אתר אינטרנט:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb5-2"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;url&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;website&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;website&quot;</span> <span class="er">placeholder</span><span class="ot">=</span><span class="st">&quot;https://...&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb5-3"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb5-4"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;hour&quot;</span><span class="dt">&gt;</span>שעה מועדפת:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb5-5"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;time&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;hour&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;hour&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb5-6"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb5-7"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;search&quot;</span><span class="dt">&gt;</span>חיפוש:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb5-8"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;search&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;search&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;search&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>כמה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">fieldset</code></strong>: אם כתוב 3 – הוסיפו קבוצה שלישית (למשל "פרטי תשלום" או "הערות"), ותעבירו אליה כמה שדות.</p>
+<p><strong>שדה עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">pattern</code></strong>: כתוב איזה שדה ואיזה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">pattern</code> בדיוק. העתיקו אותו <strong>אות באות</strong>.</p>
+</blockquote>
+<h3>4א. בחירה אחת מכמה: <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">radio</code></h3>
+<p>כל כפתורי ה-radio באותה קבוצה – עם <strong>אותו <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">name</code></strong>, אבל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">value</code> <strong>שונים</strong>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb6-1"><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>מה הרמה שלכם?<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb6-2"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;radio&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;level-1&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;level&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;beginner&quot;</span> <span class="er">required</span><span class="dt">&gt;</span></span>
+<span id="cb6-3"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;level-1&quot;</span><span class="dt">&gt;</span>מתחיל<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb6-4"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;radio&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;level-2&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;level&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;advanced&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb6-5"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;level-2&quot;</span><span class="dt">&gt;</span>מתקדם<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb6-6"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3>4ב. תיבת סימון: <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">checkbox</code></h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb7-1"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;checkbox&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;newsletter&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;newsletter&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;yes&quot;</span> <span class="er">checked</span><span class="dt">&gt;</span></span>
+<span id="cb7-2"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;newsletter&quot;</span><span class="dt">&gt;</span>אני רוצה לקבל עדכונים במייל<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb7-3"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <strong><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">checked</code></strong> = התיבה <strong>כבר מסומנת</strong> כשהדף נפתח. המשתמש יכול להוריד את הסימון.</p>
+</blockquote>
+<h3>4ג. רשימה נפתחת: <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">select</code> עם קבוצות</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb8-1"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;favorite&quot;</span><span class="dt">&gt;</span>הגזע האהוב עליי:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb8-2"><span class="dt">&lt;</span><span class="kw">select</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;favorite&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;favorite&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb8-3">  <span class="dt">&lt;</span><span class="kw">optgroup</span> <span class="er">label</span><span class="ot">=</span><span class="st">&quot;שיער קצר&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb8-4">    <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;siamese&quot;</span><span class="dt">&gt;</span>סיאמי<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb8-5">    <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;british&quot;</span> <span class="er">selected</span><span class="dt">&gt;</span>בריטי<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb8-6">  <span class="dt">&lt;/</span><span class="kw">optgroup</span><span class="dt">&gt;</span></span>
+<span id="cb8-7">  <span class="dt">&lt;</span><span class="kw">optgroup</span> <span class="er">label</span><span class="ot">=</span><span class="st">&quot;שיער ארוך&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb8-8">    <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;persian&quot;</span><span class="dt">&gt;</span>פרסי<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb8-9">    <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;maine-coon&quot;</span><span class="dt">&gt;</span>מיין קון<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb8-10">  <span class="dt">&lt;/</span><span class="kw">optgroup</span><span class="dt">&gt;</span></span>
+<span id="cb8-11"><span class="dt">&lt;/</span><span class="kw">select</span><span class="dt">&gt;</span></span>
+<span id="cb8-12"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span></code></pre></div>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>🧠 <strong><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">selected</code></strong> = האפשרות שבחורה מראש כשהדף נפתח.</p>
+</blockquote>
+<h3>4ד. שדה עם הצעות: <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">datalist</code></h3>
+<p>המשתמש יכול לבחור מההצעות <strong>או</strong> לכתוב משהו משלו. ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">list</code> חייב להיות זהה ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> של ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">datalist</code>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb9-1"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;city&quot;</span><span class="dt">&gt;</span>עיר מגורים:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb9-2"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;text&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;city&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;city&quot;</span> <span class="er">list</span><span class="ot">=</span><span class="st">&quot;cities&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-3"><span class="dt">&lt;</span><span class="kw">datalist</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;cities&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-4">  <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;תל אביב&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-5">  <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;ירושלים&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-6">  <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;חיפה&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-7">  <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;באר שבע&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-8"><span class="dt">&lt;/</span><span class="kw">datalist</span><span class="dt">&gt;</span></span>
+<span id="cb9-9"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3>4ה. מספר, טווח, צבע, הודעה</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb10-1"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;age&quot;</span><span class="dt">&gt;</span>גיל החתול:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb10-2"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;number&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;age&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;age&quot;</span> <span class="er">min</span><span class="ot">=</span><span class="st">&quot;0&quot;</span> <span class="er">max</span><span class="ot">=</span><span class="st">&quot;30&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb10-3"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb10-4"></span>
+<span id="cb10-5"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;love&quot;</span><span class="dt">&gt;</span>כמה אתם אוהבים חתולים (1–10)?<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb10-6"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;range&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;love&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;love&quot;</span> <span class="er">min</span><span class="ot">=</span><span class="st">&quot;1&quot;</span> <span class="er">max</span><span class="ot">=</span><span class="st">&quot;10&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb10-7"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb10-8"></span>
+<span id="cb10-9"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;color&quot;</span><span class="dt">&gt;</span>הצבע האהוב עליכם:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb10-10"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;color&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;color&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;color&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb10-11"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb10-12"></span>
+<span id="cb10-13"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;message&quot;</span><span class="dt">&gt;</span>ספרו לנו עוד:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb10-14"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb10-15"><span class="dt">&lt;</span><span class="kw">textarea</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;message&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;message&quot;</span> <span class="er">rows</span><span class="ot">=</span><span class="st">&quot;4&quot;</span> <span class="er">cols</span><span class="ot">=</span><span class="st">&quot;40&quot;</span> <span class="er">maxlength</span><span class="ot">=</span><span class="st">&quot;500&quot;</span></span>
+<span id="cb10-16"><span class="ot">          placeholder=</span><span class="st">&quot;כתבו כאן...&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">textarea</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3>4ו. קובץ, שדה נעול ושדה נסתר</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode html" style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code class="sourceCode html"><span id="cb11-1"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;photo&quot;</span><span class="dt">&gt;</span>תמונה שלכם:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb11-2"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;file&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;photo&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;photo&quot;</span> <span class="er">accept</span><span class="ot">=</span><span class="st">&quot;image/*&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb11-3"><span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb11-4"></span>
+<span id="cb11-5"><span class="dt">&lt;</span><span class="kw">label</span> <span class="er">for</span><span class="ot">=</span><span class="st">&quot;club&quot;</span><span class="dt">&gt;</span>שם המועדון:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span id="cb11-6"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;text&quot;</span> <span class="er">id</span><span class="ot">=</span><span class="st">&quot;club&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;club&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;מועדון חובבי החתולים&quot;</span> <span class="er">readonly</span><span class="dt">&gt;</span></span>
+<span id="cb11-7"></span>
+<span id="cb11-8"><span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;hidden&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;source&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;homework-site&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">מה</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">type="file"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כפתור לבחירת קובץ מהמחשב</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">accept="image/*"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">בחלון הבחירה יופיעו <strong>רק תמונות</strong></td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">readonly</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">רואים את הערך ונשלח עם הטופס, אבל <strong>אי אפשר לשנות</strong> אותו</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;"><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">type="hidden"</code></td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">שדה <strong>שלא רואים בכלל</strong>, אבל הוא נשלח. לשדה נסתר <strong>אין</strong> <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">label</code></td>
+</tr>
+</tbody>
+</table>
+<p>✅ <strong>בדיקה:</strong> שלחו את הטופס. ב-httpbin מופיעים גם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">club</code> וגם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">source</code>?</p>
+<blockquote style="border-right:4px solid #2b59c3;background:#f3f6fc;margin:12px 0;padding:8px 14px;">
+<p>✅ <strong>ספירה:</strong> text, email, tel, password, date, radio, checkbox, number, range, color = <strong>10 סוגים</strong> של <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">input</code>.<br />
+החובה היא <strong>8 לפחות</strong>, אז יש לכם גם מרווח לטעויות.</p>
+</blockquote>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>שלב 5: בודקים שהטופס עובד (10 דקות)</h2>
+<p>עשו את 4 הבדיקות האלה בדפדפן:</p>
+<ol type="1">
+<li>לחצו <strong>שליחה</strong> כשהטופס ריק. ← צריכה להופיע הודעה "Please fill out this field".</li>
+<li>כתבו בטלפון <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">123</code> ולחצו שליחה. ← צריכה להופיע הודעה על פורמט לא נכון.</li>
+<li>מלאו הכל נכון ולחצו שליחה. ← עוברים לדף של httpbin, ובו (תחת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">"form"</code>) רואים את מה שכתבתם.</li>
+<li>חזרו אחורה ולחצו <strong>ניקוי</strong>. ← כל השדות מתרוקנים.</li>
+</ol>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>🏁 בדיקה סופית של כל האתר (20 דקות)</h2>
+<p>לפני ההגשה עוברים על <strong>כל</strong> הרשימה:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong><strong>📇 כרטיס אישי ובודק</strong> (הקובץ "כרטיס אישי ובודק" בקורס)</strong>: מספר זהות, <strong>4 הקבצים</strong> ו<strong>יום 5</strong>. הכל ירוק, כולל שורות 📇?</label></li>
+<li><label><input type="checkbox" /><strong><a href="https://validator.w3.org/#validate_by_input" target="_blank" rel="noopener noreferrer">W3C Validator</a></strong>: בודקים <strong>כל דף בנפרד</strong>: מעתיקים את כל הקוד שלו ולוחצים Check. המטרה: <strong>0 errors</strong> בכל דף.<br />
+(שגיאה באנגלית שאתם לא מבינים? העתיקו את השורה שלה ובדקו באיזו שורה בקובץ היא.)</label></li>
+<li><label><input type="checkbox" /><strong>מקלדת בלבד:</strong> רעננו את הדף, ולחצו רק <kbd style="border:1px solid #bbb;border-radius:4px;padding:0 5px;background:#fafafa;font-family:monospace;">Tab</kbd>. הדבר הראשון שמסומן הוא "דלג לתוכן"? מגיעים לכל קישור ולכל שדה?</label></li>
+<li><label><input type="checkbox" /><strong>כל הקישורים:</strong> לחצו על <strong>כל</strong> קישור, <strong>בכל 4 הדפים</strong>. אף אחד לא שבור?</label></li>
+<li><label><input type="checkbox" /><strong>Lighthouse:</strong> <kbd style="border:1px solid #bbb;border-radius:4px;padding:0 5px;background:#fafafa;font-family:monospace;">F12</kbd> ← לשונית Lighthouse ← סמנו רק Accessibility ← Analyze. עשו את זה בכל דף. המטרה: <strong>90 ומעלה</strong>.</label></li>
+<li><label><input type="checkbox" /><strong>אין TODO:</strong> <kbd style="border:1px solid #bbb;border-radius:4px;padding:0 5px;background:#fafafa;font-family:monospace;">Ctrl</kbd>+<kbd style="border:1px solid #bbb;border-radius:4px;padding:0 5px;background:#fafafa;font-family:monospace;">F</kbd> ב-VS Code, חפשו <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">TODO</code>. נשארו רק ההערות של הימים, בלי משימות פתוחות?</label></li>
+</ul>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>📦 הגשה</h2>
+<ol type="1">
+<li>ודאו שהתיקייה נראית כך:
+<pre style="direction:ltr;text-align:left;background:#f6f8fa;border:1px solid #ddd;border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;line-height:1.5;"><code>homework-html-dana/
+├── index.html
+├── guide.html
+├── gallery.html
+├── contact.html
+├── images/   (3 תמונות לפחות)
+└── media/
+    └── captions-he.vtt</code></pre></li>
+<li>קליק ימני על <strong>התיקייה</strong> ← Compress / Send to ← Compressed (zip) folder.</li>
+<li>העלו את קובץ ה-zip למטלת ההגשה בקורס (Moodle).</li>
+</ol>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>🚨 טעויות נפוצות היום</h2>
+<table style="border-collapse:collapse;margin:12px 0;width:100%;">
+<thead>
+<tr class="header">
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">הטעות</th>
+<th style="border:1px solid #c8c8c8;padding:6px 10px;background:#f0f0f0;text-align:right;">איך מתקנים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">לחיצה על ה-label לא עושה כלום</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">for</code> וה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> לא זהים. בדקו אות-אות.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">אפשר לסמן שני radio ביחד</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">חסר להם <strong>אותו</strong> <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">name</code>.</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ב-httpbin חסר שדה</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">לשדה הזה אין <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">name</code>.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ההצעות של datalist לא מופיעות</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">list</code> של ה-input לא זהה ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> של ה-datalist.</td>
+</tr>
+<tr class="odd">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">השליחה עוברת גם כשהשדה ריק</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">חסר <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">required</code>.</td>
+</tr>
+<tr class="even">
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">יש שני <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> זהים בדף</td>
+<td style="border:1px solid #c8c8c8;padding:6px 10px;text-align:right;vertical-align:top;">כל <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code> חייב להיות <strong>ייחודי</strong> בכל הדף.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>נתקעתם?</strong><br />
+<strong>מודול 5 – תרגיל 1</strong> (תיקיית התרגילים של מודול 5, קובץ ex1) ·<br />
+<strong>מודול 5 – תרגיל 4</strong> (תיקיית התרגילים של מודול 5, קובץ ex4) ·<br />
+<strong>מודול 5 – תרגיל 5</strong> (תיקיית התרגילים של מודול 5, קובץ ex5)</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+<h2>✅ רשימת בדיקה – יום 5</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">form</code> עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">action</code> ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">method</code></label></li>
+<li><label><input type="checkbox" />2 <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">fieldset</code>, לכל אחד <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">legend</code></label></li>
+<li><label><input type="checkbox" />לכל שדה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">label for</code> שמתאים ל-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">id</code></label></li>
+<li><label><input type="checkbox" />לפחות 8 סוגי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">input</code> שונים</label></li>
+<li><label><input type="checkbox" />קבוצת <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">radio</code> עם אותו <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">name</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">select</code> + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">optgroup</code> + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">option</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">input list</code> + <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">datalist</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">textarea</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">required</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">minlength</code>/<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">maxlength</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">min</code>/<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">max</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">pattern</code>, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">placeholder</code></label></li>
+<li><label><input type="checkbox" />כפתורי <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">submit</code> ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">reset</code></label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">autocomplete</code> על השם, המייל והטלפון</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">checked</code> על checkbox ו-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">selected</code> על option</label></li>
+<li><label><input type="checkbox" /><code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">type="file"</code> עם <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">accept</code>, שדה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">readonly</code>, ושדה <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">type="hidden"</code></label></li>
+<li><label><input type="checkbox" />📇 מטרת הטופס, <code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">method</code>, מספר ה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">fieldset</code>, 4 הסוגים וה-<code dir="ltr" style="background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:0.9em;">pattern</code> – <strong>לפי הכרטיס</strong></label></li>
+<li><label><input type="checkbox" />הבדיקה הסופית עברה, והעבודה הוגשה 🎉</label></li>
+</ul>
+<p><strong>איך מחלקים את 20 הנקודות:</strong> שדות מחוברים ל-label (6) · ולידציה שעובדת בפועל (5) · fieldset, select, datalist, כפתורים (5) · file, readonly, hidden, autocomplete, checked, selected (4)</p>
+<hr  style="border:none;border-top:1px solid #ccc;margin:20px 0;">
+</div>

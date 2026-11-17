@@ -2,7 +2,7 @@
 
 # 5️⃣ יום 5 – טופס הרשמה, בדיקה סופית והגשה
 
-> **היום בונים:** טופס "הצטרפו למועדון" עם 10 שדות, ואז בודקים את כל הדף ומגישים.
+> **היום בונים:** טופס "הצטרפו למועדון" עם 10 שדות בדף **צרו קשר** (`contact.html`), ואז בודקים את כל האתר ומגישים.
 > **זמן:** כשעה וחצי · **נקודות:** 20 · **חוזר על:** מודול 5
 
 **הטופס ייראה בערך כך:**
@@ -27,7 +27,10 @@
 
 ## שלב 1: המעטפת של הטופס (5 דקות)
 
-בתוך `<section id="join">`, מתחת ל-`h2`:
+> 📇 **מהכרטיס שלכם:** כתוב **מה הטופס** (למשל "הרשמה לסיור מודרך"). זו תהיה הכותרת `h2` של האזור, וכל השדות צריכים להתאים לה.
+> כתוב גם אם ה-`method` הוא `get` או `post`. בדוגמה למטה כתוב `post` – **שנו לפי הכרטיס**.
+
+📂 **עובדים היום בקובץ `contact.html`.** בתוך `<section id="join">`, מתחת ל-`h2`:
 
 ```html
 <form action="https://httpbin.org/post" method="post">
@@ -74,21 +77,21 @@
   <legend>פרטים אישיים</legend>
 
   <label for="full-name">שם מלא:</label>
-  <input type="text" id="full-name" name="full-name"
+  <input type="text" id="full-name" name="full-name" autocomplete="name"
          required minlength="2" maxlength="40" placeholder="למשל: דנה כהן">
   <br>
 
   <label for="email">אימייל:</label>
-  <input type="email" id="email" name="email" required placeholder="name@example.com">
+  <input type="email" id="email" name="email" autocomplete="email" required placeholder="name@example.com">
   <br>
 
   <label for="phone">טלפון נייד:</label>
-  <input type="tel" id="phone" name="phone"
+  <input type="tel" id="phone" name="phone" autocomplete="tel"
          pattern="05[0-9]{8}" placeholder="0501234567">
   <br>
 
   <label for="password">סיסמה:</label>
-  <input type="password" id="password" name="password" required minlength="8">
+  <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8">
   <br>
 
   <label for="birthday">תאריך לידה:</label>
@@ -105,12 +108,31 @@
 | `min` / `max` | ערך מינימלי / מקסימלי (מספר, תאריך) | לא מאפשר לשלוח |
 | `pattern="05[0-9]{8}"` | "05" ואחריו בדיוק 8 ספרות | "Please match the requested format" |
 | `placeholder` | טקסט דוגמה אפור בתוך השדה | – |
+| `autocomplete` | הדפדפן מציע למלא לבד (שם, מייל, טלפון ששמורים אצלו) | – |
 
 ---
 
 ## שלב 4: קבוצה 2 – ההעדפות שלי (35 דקות)
 
 `fieldset` **שני**, עם **5 סוגי שדות** נוספים. שנו את התוכן כך שיתאים לנושא שלכם:
+
+> 📇 **מהכרטיס שלכם:** **4 סוגי `input` שחייבים להיות** (למשל `url`, `time`). אם אחד מהם לא מופיע בדוגמאות כאן – הוסיפו אותו באותה נוסחה בדיוק:
+> 
+> ```html
+> <label for="website">אתר אינטרנט:</label>
+> <input type="url" id="website" name="website" placeholder="https://...">
+> <br>
+> <label for="hour">שעה מועדפת:</label>
+> <input type="time" id="hour" name="hour">
+> <br>
+> <label for="search">חיפוש:</label>
+> <input type="search" id="search" name="search">
+> ```
+> 
+> **כמה `fieldset`**: אם כתוב 3 – הוסיפו קבוצה שלישית (למשל "פרטי תשלום" או "הערות"), ותעבירו אליה כמה שדות.
+> 
+> **שדה עם `pattern`**: כתוב איזה שדה ואיזה `pattern` בדיוק. העתיקו אותו **אות באות**.
+
 
 ### 4א. בחירה אחת מכמה: `radio`
 
@@ -128,10 +150,12 @@
 ### 4ב. תיבת סימון: `checkbox`
 
 ```html
-<input type="checkbox" id="newsletter" name="newsletter" value="yes">
+<input type="checkbox" id="newsletter" name="newsletter" value="yes" checked>
 <label for="newsletter">אני רוצה לקבל עדכונים במייל</label>
 <br>
 ```
+
+> 🧠 **`checked`** = התיבה **כבר מסומנת** כשהדף נפתח. המשתמש יכול להוריד את הסימון.
 
 ### 4ג. רשימה נפתחת: `select` עם קבוצות
 
@@ -140,7 +164,7 @@
 <select id="favorite" name="favorite">
   <optgroup label="שיער קצר">
     <option value="siamese">סיאמי</option>
-    <option value="british">בריטי</option>
+    <option value="british" selected>בריטי</option>
   </optgroup>
   <optgroup label="שיער ארוך">
     <option value="persian">פרסי</option>
@@ -149,6 +173,8 @@
 </select>
 <br>
 ```
+
+> 🧠 **`selected`** = האפשרות שבחורה מראש כשהדף נפתח.
 
 ### 4ד. שדה עם הצעות: `datalist`
 
@@ -187,6 +213,28 @@
           placeholder="כתבו כאן..."></textarea>
 ```
 
+### 4ו. קובץ, שדה נעול ושדה נסתר
+
+```html
+<label for="photo">תמונה שלכם:</label>
+<input type="file" id="photo" name="photo" accept="image/*">
+<br>
+
+<label for="club">שם המועדון:</label>
+<input type="text" id="club" name="club" value="מועדון חובבי החתולים" readonly>
+
+<input type="hidden" name="source" value="homework-site">
+```
+
+| מה | מה זה עושה |
+|-----|-------------|
+| `type="file"` | כפתור לבחירת קובץ מהמחשב |
+| `accept="image/*"` | בחלון הבחירה יופיעו **רק תמונות** |
+| `readonly` | רואים את הערך ונשלח עם הטופס, אבל **אי אפשר לשנות** אותו |
+| `type="hidden"` | שדה **שלא רואים בכלל**, אבל הוא נשלח. לשדה נסתר **אין** `label` |
+
+✅ **בדיקה:** שלחו את הטופס. ב-httpbin מופיעים גם `club` וגם `source`?
+
 > ✅ **ספירה:** text, email, tel, password, date, radio, checkbox, number, range, color = **10 סוגים** של `input`.
 > החובה היא **8 לפחות**, אז יש לכם גם מרווח לטעויות.
 
@@ -203,16 +251,16 @@
 
 ---
 
-## 🏁 בדיקה סופית של כל הדף (20 דקות)
+## 🏁 בדיקה סופית של כל האתר (20 דקות)
 
 לפני ההגשה עוברים על **כל** הרשימה:
 
-- [ ] **[🔍 הבודק](../checker.html)**: בחרו **"כל הימים"**. הכל ירוק?
-- [ ] **[W3C Validator](https://validator.w3.org/#validate_by_input)**: העתיקו את כל הקוד ולחצו Check. המטרה: **0 errors**.
+- [ ] **[📇 כרטיס אישי ובודק](../checker.html)**: מספר זהות, **4 הקבצים** ו**יום 5**. הכל ירוק, כולל שורות 📇?
+- [ ] **[W3C Validator](https://validator.w3.org/#validate_by_input)**: בודקים **כל דף בנפרד**: מעתיקים את כל הקוד שלו ולוחצים Check. המטרה: **0 errors** בכל דף.
   (שגיאה באנגלית שאתם לא מבינים? העתיקו את השורה שלה ובדקו באיזו שורה בקובץ היא.)
 - [ ] **מקלדת בלבד:** רעננו את הדף, ולחצו רק <kbd>Tab</kbd>. הדבר הראשון שמסומן הוא "דלג לתוכן"? מגיעים לכל קישור ולכל שדה?
-- [ ] **כל הקישורים:** לחצו על **כל** קישור בדף. אף אחד לא שבור?
-- [ ] **Lighthouse:** <kbd>F12</kbd> ← לשונית Lighthouse ← סמנו רק Accessibility ← Analyze. המטרה: **90 ומעלה**.
+- [ ] **כל הקישורים:** לחצו על **כל** קישור, **בכל 4 הדפים**. אף אחד לא שבור?
+- [ ] **Lighthouse:** <kbd>F12</kbd> ← לשונית Lighthouse ← סמנו רק Accessibility ← Analyze. עשו את זה בכל דף. המטרה: **90 ומעלה**.
 - [ ] **אין TODO:** <kbd>Ctrl</kbd>+<kbd>F</kbd> ב-VS Code, חפשו `TODO`. נשארו רק ההערות של הימים, בלי משימות פתוחות?
 
 ---
@@ -223,6 +271,9 @@
    ```
    homework-html-dana/
    ├── index.html
+   ├── guide.html
+   ├── gallery.html
+   ├── contact.html
    ├── images/   (3 תמונות לפחות)
    └── media/
        └── captions-he.vtt
@@ -262,9 +313,13 @@
 - [ ] `textarea`
 - [ ] `required`, `minlength`/`maxlength`, `min`/`max`, `pattern`, `placeholder`
 - [ ] כפתורי `submit` ו-`reset`
+- [ ] `autocomplete` על השם, המייל והטלפון
+- [ ] `checked` על checkbox ו-`selected` על option
+- [ ] `type="file"` עם `accept`, שדה `readonly`, ושדה `type="hidden"`
+- [ ] 📇 מטרת הטופס, `method`, מספר ה-`fieldset`, 4 הסוגים וה-`pattern` – **לפי הכרטיס**
 - [ ] הבדיקה הסופית עברה, והעבודה הוגשה 🎉
 
-**איך מחלקים את 20 הנקודות:** 10 שדות מחוברים ל-label (8) · ולידציה שעובדת בפועל (6) · fieldset, select, datalist, כפתורים (6)
+**איך מחלקים את 20 הנקודות:** שדות מחוברים ל-label (6) · ולידציה שעובדת בפועל (5) · fieldset, select, datalist, כפתורים (5) · file, readonly, hidden, autocomplete, checked, selected (4)
 
 ---
 
