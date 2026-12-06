@@ -15,6 +15,10 @@
 5. להסביר איזה כלל ניצח בהתנגשות – ולמה.
 
 > 🧭 **מבנה כל נושא:** 📖 הסבר · 🌍 מהעולם האמיתי · 🔨 שלב אחר שלב · 💻 קוד מלא · ✋ תרגול מיידי.
+>
+> 🧪 **בסוף כל נושא יש "דוגמה להעתקה ולמשחק":** קובץ שלם שמעתיקים כמו שהוא, פותחים ב-Live Server,
+> ואז עוברים על טבלת **🎮 עכשיו שחקו** – שינוי אחד בכל פעם, שומרים, ורואים מה קרה.
+> **לפני שמתחילים:** צרו פעם אחת תיקייה בשם `css-playground` – כל הדוגמאות נשמרות בה.
 > [לתרגילי הכיתה המלאים](#-תרגילי-הכיתה) · [לשאלות החזרה](quiz.md)
 > 🏗️ **הפרויקט המתמשך:** אחרי המודול הזה בונים בכיתה את [שלב 08 – קובץ העיצוב הראשון](../../00-class-project/steps/step-08-css-intro/) של אתר קפה עתיד.
 
@@ -74,6 +78,77 @@ h1 {
 
 **וזה גם מה שקורא מסך "רואה"** – בלי עיצוב, רק מבנה. לכן HTML נכון
 הוא תנאי מוקדם, ו-CSS הוא השכבה שמעליו.
+
+### 🧪 דוגמה להעתקה ולמשחק – הדף הראשון שלי עם CSS
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-01-what-is-css.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** כותרת כחולה גדולה באמצע, שתי פסקאות ירוקות וכפתור אדום-עגבנייה, על רקע צהבהב.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>What is CSS</title>
+  <style>
+    body {
+      background-color: lightyellow;   /* page background   <-- CHANGE ME */
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      color: navy;                     /* text color        <-- CHANGE ME */
+      font-size: 40px;                 /* text size         <-- CHANGE ME */
+      text-align: center;              /* center / left / right */
+    }
+    p {
+      color: darkgreen;
+      font-size: 20px;
+    }
+    button {
+      background-color: tomato;
+      color: white;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>My First CSS Page</h1>
+  <p>HTML is the skeleton. CSS is the clothes.</p>
+  <p>Change the CSS above and watch this page change.</p>
+  <button>Click me</button>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | ב-`h1`: `navy` → `crimson` | הכותרת הופכת לאדומה |
+| 2 | ב-`h1`: `40px` → `80px` | הכותרת גדלה פי 2 |
+| 3 | ב-`h1`: `center` → `left` ואז `right` | הכותרת זזה לצד שמאל / ימין |
+| 4 | ב-`body`: `lightyellow` → `lightblue` | כל רקע הדף הופך לתכלת |
+| 5 | ב-`button`: `tomato` → `purple`, ו-`18px` → `30px` | כפתור סגול וגדול |
+| 6 | ב-HTML: כתבו את השם שלכם בתוך ה-`<h1>` | השם שלכם מופיע – עם אותו עיצוב |
+| 7 | **ניסוי ה-Zen Garden:** סמנו את כל מה שבין `<style>` ל-`</style>` ומחקו. שמרו. | דף לבן ומשעמם! אותו HTML בדיוק – רק בלי CSS. החזירו עם **Ctrl+Z** ושמרו. |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
+> 💡 **המסקנה:** לא נגענו ב-HTML (חוץ מהשם) – ובכל זאת הדף השתנה לגמרי. **CSS = המראה.**
+
 
 ---
 ---
@@ -251,6 +326,88 @@ h1 {
 
 <div dir="rtl" align="right">
 
+### 🧪 דוגמה להעתקה ולמשחק – שלוש הדרכים בדף אחד
+
+הפעם יש **שני קבצים**: קובץ HTML וקובץ CSS חיצוני.
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. בתוך תיקיית התרגול (`css-playground`) צרו **תיקייה חדשה** בשם **`m1-02-three-ways`**.
+2. בתוכה צרו קובץ בשם **`style.css`** → העתיקו אליו את **הקוד הראשון** → שמרו (**Ctrl+S**).
+3. באותה תיקייה צרו קובץ בשם **`index.html`** → העתיקו אליו את **הקוד השני** → שמרו.
+4. ודאו ששני הקבצים **באותה תיקייה** (אחרת `href="style.css"` לא ימצא את הקובץ).
+5. קליק ימני על `index.html` → **Open with Live Server**.
+
+**קובץ 1 – `style.css` (החיצוני):**
+
+</div>
+
+```css
+/* style.css - the EXTERNAL file */
+body {
+  font-family: Arial, sans-serif;
+  background-color: whitesmoke;
+}
+
+.title {
+  color: purple;
+}
+
+.box {
+  background-color: lightblue;   /* <-- CHANGE ME */
+  padding: 20px;
+}
+```
+
+<div dir="rtl" align="right">
+
+**קובץ 2 – `index.html`:**
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Three ways</title>
+
+  <!-- WAY 1: EXTERNAL file -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- WAY 2: INTERNAL (inside the page) -->
+  <style>
+    .title { color: orange; }
+  </style>
+</head>
+<body>
+  <h1 class="title">Title 1 - purple or orange?</h1>
+
+  <!-- WAY 3: INLINE (on the tag itself) -->
+  <h1 class="title" style="color: green;">Title 2 - I have inline style</h1>
+
+  <div class="box">This box gets its color ONLY from style.css</div>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**👀 מה אמורים לראות:** כותרת 1 **כתומה**, כותרת 2 **ירוקה**, ותיבה תכלת.
+
+**🎮 עכשיו שחקו!** משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | ב-`index.html`: גזרו (**Ctrl+X**) את כל בלוק ה-`<style>...</style>` והדביקו אותו **מעל** שורת ה-`<link>` | כותרת 1 הופכת ל**סגולה**! אותה ספציפיות → **האחרון מנצח**, ועכשיו הקובץ החיצוני אחרון |
+| 2 | מחקו את `style="color: green;"` מכותרת 2 | כותרת 2 נראית בדיוק כמו כותרת 1 |
+| 3 | ב-`style.css`: `lightblue` → `pink` | התיבה הופכת לורודה – שינינו קובץ אחר לגמרי! |
+| 4 | ב-`index.html`: כתבו בטעות `href="styel.css"` | כל העיצוב מהקובץ החיצוני נעלם. **F12 → Network** מראה שגיאה 404 (הקובץ לא נמצא). תקנו בחזרה |
+| 5 | צרו באותה תיקייה קובץ `about.html` עם אותה שורת `<link>` ו-`<div class="box">` | גם הדף החדש מקבל את אותו עיצוב – **זה הכוח של קובץ חיצוני** |
+
+> 🎨 **תורכם:** הוסיפו ל-`style.css` כלל חדש, למשל `h1 { font-size: 50px; }` – ובדקו שהוא עובד בשני הדפים.
+
+
 ---
 ---
 
@@ -342,6 +499,69 @@ CSS **מתעלם בשקט** מכל דבר שהוא לא מבין. אין הוד�
 
 > 💡 ב-CSS יש **רק** את הצורה `/* */`. אין `//` כמו ב-JavaScript.
 > `// color: red;` **אינה הערה** – היא שורה לא חוקית שתשבור את הבלוק.
+
+### 🧪 דוגמה להעתקה ולמשחק – שוברים את התחביר בכוונה
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-03-syntax.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** כותרת כחולה גדולה באמצע, ומתחתיה פסקה אפורה-כהה על רקע סגלגל.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Syntax</title>
+  <style>
+    /* This is a CSS comment. The browser ignores it. */
+
+    h1 {
+      color: navy;
+      font-size: 40px;
+      text-align: center;
+    }
+
+    p {
+      color: darkslategray;
+      font-size: 22px;
+      background-color: lavender;
+    }
+  </style>
+</head>
+<body>
+  <h1>Anatomy of a rule</h1>
+  <p>selector { property: value; }</p>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | מחקו את ה-`;` אחרי `color: navy` | הכותרת **קטנה יותר** ושחורה – ה-`font-size` שבשורה **הבאה** נשבר. אבל היא עדיין באמצע! החזירו את ה-`;` |
+| 2 | כתבו `colr: navy;` במקום `color: navy;` | הכותרת שחורה. ב-**F12 → Styles** השורה מחוקה עם ⚠️. ה-CSS לא צועק – הוא פשוט מתעלם |
+| 3 | הוסיפו שורה `// my comment` (בלי `;`) **מעל** `color: darkslategray;` | הטקסט של הפסקה הופך לשחור – ה-`//` "אכל" את השורה הבאה |
+| 4 | החליפו את `// my comment` ב-`/* my comment */` | הכול חוזר לעבוד. ב-CSS הערה היא **רק** `/* */` |
+| 5 | מחקו את ה-`}` שסוגר את `h1` | הפסקה מאבדת את כל העיצוב שלה. החזירו את ה-`}` |
+| 6 | הוסיפו ל-`p` שורה חדשה: `letter-spacing: 5px;` | רווחים גדולים בין האותיות – כתבתם הצהרה בעצמכם! |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
+> 💡 **הרגל טוב:** אחרי כל שבירה – פתחו **F12 → Elements → Styles** וראו איך הדפדפן מציג את השגיאה. ככה תזהו אותה מהר כשזה יקרה באמת.
+
 
 ---
 ---
@@ -474,6 +694,84 @@ h2            { }   /* 1 – סלקטור תגית */
 </details>
 
 <div dir="rtl" align="right">
+
+### 🧪 דוגמה להעתקה ולמשחק – תגית · מחלקה · מזהה · כוכבית
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-04-basic-selectors.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** פס כחול כהה עם "My Shop", שתי כותרות טורקיז, ושלושה כרטיסים – הראשון אפור, השני והשלישי עם מסגרת זהב (השלישי גם בכתב גדול).
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic selectors</title>
+  <style>
+    /* UNIVERSAL: every element on the page */
+    * { margin: 0; padding: 0; }
+
+    body { font-family: Arial, sans-serif; padding: 20px; }
+
+    /* TAG: every <h2> */
+    h2 { color: teal; margin-top: 20px; }
+
+    /* CLASS: every element with class="card" */
+    .card {
+      border: 2px solid gray;
+      padding: 15px;
+      margin: 10px 0;
+    }
+    .featured { border-color: gold; background-color: lightyellow; }
+    .large    { font-size: 24px; }
+
+    /* ID: the ONE element with id="header" */
+    #header {
+      background-color: navy;
+      color: white;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="header">My Shop</div>
+
+  <h2>Products</h2>
+  <div class="card">Card 1 - only .card</div>
+  <div class="card featured">Card 2 - .card + .featured</div>
+  <div class="card featured large">Card 3 - three classes!</div>
+
+  <h2>About</h2>
+  <p>A paragraph without any class.</p>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | ב-HTML: לכרטיס 1 כתבו `class="card featured"` | גם כרטיס 1 מקבל מסגרת זהב |
+| 2 | ב-CSS: `teal` → `orange` (בכלל של `h2`) | **שתי** הכותרות משתנות בבת אחת – סלקטור תגית תופס את כולן |
+| 3 | הוסיפו כלל חדש: `.sale { background-color: pink; }` – ובכרטיס 1: `class="card sale"` | כרטיס 1 ורוד. בניתם מחלקה משלכם! |
+| 4 | הוסיפו כרטיס רביעי: `<div class="card large">Card 4</div>` | כרטיס חדש עם כתב גדול – בלי לכתוב שורת CSS אחת |
+| 5 | ב-CSS: `#header` → `.header` (נקודה במקום סולמית) | הפס הכחול נעלם! כי ב-HTML כתוב `id`, לא `class`. עכשיו שנו ב-HTML ל-`class="header"` – וחזר |
+| 6 | מחקו את כל השורה של `*` | הרווחים בדף משתנים – חזרו ברירות המחדל של הדפדפן |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
 
 ---
 ---
@@ -635,6 +933,83 @@ p.intro { font-size: 20px; }
 
 <div dir="rtl" align="right">
 
+### 🧪 דוגמה להעתקה ולמשחק – עם רווח מול בלי רווח
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-05-combining.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** שלוש כותרות כחולות, פסקה ירוקה גדולה, ו-div באותה מחלקה **בלי** עיצוב. תיבה בצבע סלמון, ותיבה שבתוכה רק המילים בתכלת.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Combining selectors</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+
+    /* 1. GROUP (comma): same style for h1, h2 AND h3 */
+    h1, h2, h3 { color: darkblue; font-family: Georgia, serif; }
+
+    /* 2. TAG + CLASS: only <p> elements that have class="intro" */
+    p.intro { font-size: 22px; color: darkgreen; }
+
+    .box { border: 2px solid gray; padding: 10px; margin: 10px 0; }
+
+    /* 3. NO SPACE: ONE element that has BOTH classes */
+    .box.red { background-color: salmon; }
+
+    /* 4. WITH SPACE: a .blue element that is INSIDE a .box */
+    .box .blue { background-color: lightblue; }
+  </style>
+</head>
+<body>
+  <h1>Heading 1</h1>
+  <h2>Heading 2</h2>
+  <h3>Heading 3</h3>
+
+  <p class="intro">I am p.intro - big and green</p>
+  <div class="intro">I am div.intro - NOT a p, so no style</div>
+
+  <div class="box red">.box.red - one element with both classes</div>
+
+  <div class="box">
+    I am .box
+    <span class="blue">and I am .blue INSIDE .box</span>
+  </div>
+
+  <div class="blue">I am .blue but NOT inside .box - no style</div>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | ב-CSS: `.box .blue` → `.box.blue` (מחקו את הרווח) | ה-span בתוך התיבה **מאבד** את התכלת. עכשיו הכלל מחפש אלמנט **אחד** עם שתי המחלקות |
+| 2 | ב-HTML (המשך): לתיבה השנייה כתבו `class="box blue"` | כל התיבה נצבעת תכלת – עכשיו יש לה את שתי המחלקות |
+| 3 | ב-CSS: `.box.red` → `.box .red` (הוסיפו רווח) | צבע הסלמון נעלם – אין אף `.red` **בתוך** `.box` |
+| 4 | ב-CSS: `p.intro` → `.intro` | גם ה-div מקבל עיצוב ירוק – כבר לא דורשים שזה יהיה `p` |
+| 5 | ב-CSS: הוסיפו `, h4` לקבוצה, וב-HTML הוסיפו `<h4>Heading 4</h4>` | גם h4 כחול וב-Georgia |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
+> ⚠️ **תזכורת:** הרווח ב-CSS הוא **אופרטור** שאומר "בתוך". אם יש לכם ספק – הריצו את שני המקרים כמו כאן ותראו.
+
+
 ---
 ---
 
@@ -771,6 +1146,76 @@ p + p { margin-top: 1em; }
 </details>
 
 <div dir="rtl" align="right">
+
+### 🧪 דוגמה להעתקה ולמשחק – צאצא · ילד ישיר · אח סמוך · כל האחים
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-06-combinators.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** ארבע פסקאות A–D עם שילובים שונים של כחול, מודגש, צהוב וקו תחתון – לפי הטבלה למטה.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Combinators</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .container { border: 2px dashed gray; padding: 10px; }
+    .box { border: 2px solid orange; padding: 10px; margin-top: 10px; }
+
+    /* DESCENDANT (space): every p inside .container - ANY depth */
+    .container p { color: blue; }
+
+    /* CHILD (>): only p that are DIRECT children of .container */
+    .container > p { font-weight: bold; }
+
+    /* ADJACENT SIBLING (+): only the ONE p right after an h2 */
+    h2 + p { background-color: yellow; }
+
+    /* GENERAL SIBLING (~): ALL p after an h2 (same parent) */
+    h2 ~ p { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p>A - before the h2</p>
+    <h2>Heading</h2>
+    <p>B - right after the h2</p>
+    <p>C - after the h2, but not right after</p>
+    <div class="box">
+      <p>D - inside .box (a grandchild)</p>
+    </div>
+  </div>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | לפני שמשנים – בדקו את הטבלה שמתחת ל"שחקו" | A: כחול+מודגש · B: כחול+מודגש+צהוב+קו · C: כחול+מודגש+קו · D: רק כחול |
+| 2 | סמנו את הכלל `.container > p` ולחצו **Ctrl+/** (הופך להערה) | שום פסקה כבר לא מודגשת. החזירו עם **Ctrl+/** שוב |
+| 3 | ב-HTML: העבירו את `<p>A...</p>` לשורה **שאחרי** ה-`<h2>` | עכשיו A הופך לצהוב (הוא זה שמיד אחרי h2), ו-B כבר לא |
+| 4 | ב-CSS: `h2 + p` → `h2 ~ p` | כל הפסקאות שאחרי h2 צהובות, לא רק הראשונה |
+| 5 | ב-HTML: הוסיפו `<p>E - also inside .box</p>` מתחת ל-D | E כחול אבל לא מודגש ובלי קו – כי הוא לא ילד ישיר ולא אח של h2 |
+| 6 | ב-CSS: `.container p` → `.box p` | רק D (ו-E) נשארים כחולים |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
 
 ---
 ---
@@ -929,6 +1374,72 @@ a:is([href$=".jpg"], [href$=".png"], [href$=".webp"]) { }
 </details>
 
 <div dir="rtl" align="right">
+
+### 🧪 דוגמה להעתקה ולמשחק – קישורים ושדות לפי התכונות שלהם
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-07-attributes.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** ארבעה קישורים – כל אחד מקבל צבע רקע / מסגרת / הדגשה לפי מה שכתוב ב-`href` וב-`target` שלו, ושלושה שדות עם מסגרות בצבעים שונים.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attribute selectors</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; line-height: 2.2; }
+    a { padding: 3px 8px; }
+
+    a[target]         { border: 2px solid purple; }      /* HAS a target   */
+    a[href^="https"]  { background-color: lightgreen; }  /* STARTS with    */
+    a[href$=".pdf"]   { background-color: salmon; }      /* ENDS with      */
+    a[href*="google"] { font-weight: bold; }             /* CONTAINS       */
+
+    input { display: block; margin: 8px 0; padding: 8px; }
+    input[type="email"]    { border: 3px solid blue; }
+    input[type="password"] { border: 3px solid red; }
+  </style>
+</head>
+<body>
+  <h2>Links</h2>
+  <a href="https://www.google.com" target="_blank">Google (https + target + google)</a><br>
+  <a href="http://old-site.com">Old site (http, not https)</a><br>
+  <a href="files/menu.pdf">Menu (pdf)</a><br>
+  <a href="https://example.com/prices.pdf">Prices (https AND pdf - who wins?)</a><br>
+
+  <h2>Form</h2>
+  <input type="text" placeholder="Name">
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | הסתכלו על הקישור האחרון | הוא **סלמון**, לא ירוק – שני הכללים תופסים, באותה ספציפיות, והכלל של `.pdf` כתוב אחרון |
+| 2 | ב-CSS: `^="https"` → `^="http"` | גם "Old site" נצבע ירוק – `https` גם מתחיל ב-`http`! |
+| 3 | הוסיפו קישור: `<a href="mailto:me@example.com">Email me</a>` וכלל `a[href^="mailto"] { color: deeppink; }` | קישור המייל ורוד |
+| 4 | ב-CSS: `google` → `example` | עכשיו הקישור האחרון מודגש במקום Google |
+| 5 | הוסיפו שדה `<input type="number">` וכלל `input[type="number"] { background-color: lightyellow; }` | שדה מספרים צהוב |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
 
 ---
 ---
@@ -1125,6 +1636,91 @@ input:invalid:not(:placeholder-shown) { border-color: red; }
 
 <div dir="rtl" align="right">
 
+### 🧪 דוגמה להעתקה ולמשחק – ריחוף, מיקום ברשימה וטופס חכם
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-08-pseudo-classes.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** קישור, כפתור, רשימה של 5 פריטים בפסים (זוגיים אפורים), ושדה מייל עם מסגרת אדומה.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pseudo-classes</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+
+    /* LINKS - remember the order: LoVe HAte */
+    a:link    { color: blue; }
+    a:visited { color: purple; }
+    a:hover   { color: red; background-color: yellow; }
+    a:active  { color: orange; }
+
+    /* BUTTON */
+    button { padding: 10px 20px; background-color: lightgray; border: 2px solid gray; }
+    button:hover         { background-color: gold; }
+    button:focus-visible { outline: 4px solid blue; }
+
+    /* POSITION IN A LIST */
+    li { padding: 6px; }
+    li:first-child      { font-weight: bold; }
+    li:last-child       { color: gray; }
+    li:nth-child(even)  { background-color: #eeeeee; }
+    li:not(.active)     { opacity: 0.6; }
+
+    /* FORMS */
+    input { padding: 8px; border: 3px solid gray; }
+    input:focus   { background-color: lightyellow; }
+    input:valid   { border-color: green; }
+    input:invalid { border-color: red; }
+  </style>
+</head>
+<body>
+  <p><a href="https://example.com">Hover me, then click me</a></p>
+
+  <button>Hover me, or press Tab</button>
+
+  <ul>
+    <li>First item</li>
+    <li class="active">Second item (active)</li>
+    <li>Third item</li>
+    <li>Fourth item</li>
+    <li>Last item</li>
+  </ul>
+
+  <input type="email" placeholder="Type an email" required>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | רחפו עם העכבר על הקישור ועל הכפתור | הקישור אדום על צהוב, הכפתור זהב |
+| 2 | לחצו בתוך הדף ואז הקישו **Tab** כמה פעמים | מסגרת כחולה עבה מופיעה על הכפתור – ככה משתמש מקלדת יודע איפה הוא |
+| 3 | הקלידו בשדה `abc` ואחר כך `me@test.com` | המסגרת אדומה ← הופכת לירוקה ברגע שהמייל תקין |
+| 4 | ב-CSS: `even` → `odd` | הפסים האפורים עוברים לפריטים 1, 3, 5 |
+| 5 | ב-CSS: `nth-child(even)` → `nth-child(3)` | רק הפריט השלישי אפור |
+| 6 | ב-HTML: העבירו את `class="active"` לפריט הרביעי | הפריט הרביעי חד, וכל השאר דהויים |
+| 7 | ב-CSS: `a:hover` – שנו את `yellow` לצבע שלכם | אפקט ריחוף בצבע שבחרתם |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
+
 ---
 ---
 
@@ -1262,6 +1858,86 @@ a.more::after {
 </details>
 
 <div dir="rtl" align="right">
+
+### 🧪 דוגמה להעתקה ולמשחק – כוכבית חובה, מרכאות, אות ראשונה ותווית NEW
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-09-pseudo-elements.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** כוכבית אדומה ליד "Full name", ציטוט עם מרכאות כתומות, סיפור שהאות הראשונה שלו ענקית, ותווית NEW אדומה.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pseudo-elements</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; }
+
+    /* ::after / ::before MUST have content (even content: "") */
+    .required::after { content: " *"; color: red; }
+
+    .quote::before { content: "« "; color: tomato; font-size: 30px; }
+    .quote::after  { content: " »"; color: tomato; font-size: 30px; }
+
+    .new::before {
+      content: "NEW";
+      background-color: red;
+      color: white;
+      padding: 2px 6px;
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    .story::first-letter { font-size: 3em; color: darkblue; float: left; margin-right: 8px; }
+    .story::first-line   { font-weight: bold; }
+
+    ::selection { background-color: hotpink; color: white; }   /* selected text */
+    input::placeholder { color: lightseagreen; font-style: italic; }
+  </style>
+</head>
+<body>
+  <label class="required">Full name</label>
+  <input placeholder="Type your name...">
+
+  <p class="quote">CSS is fun when you play with it</p>
+
+  <p class="new">Pizza with olives</p>
+
+  <p class="story">Once upon a time there was a student who copied every example,
+  changed every value, broke everything on purpose, fixed it again,
+  and became an amazing web developer. The end.</p>
+
+  <p>Now select (highlight) some text on this page with your mouse!</p>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | סמנו טקסט כלשהו בעכבר | הסימון ורוד עם כתב לבן במקום הכחול הרגיל |
+| 2 | ב-`.required::after`: מחקו את `content: " *";` | הכוכבית נעלמת – **בלי `content` אין `::after`**. החזירו |
+| 3 | ב-`.new::before`: `"NEW"` → `"SALE -50%"` | התווית משתנה – בלי לגעת ב-HTML |
+| 4 | ב-`.quote::before`: `"« "` → `"💡 "` | אימוג׳י לפני הציטוט |
+| 5 | כווצו את חלון הדפדפן לרוחב צר | השורה הראשונה המודגשת משתנה – `::first-line` הוא תמיד מה שנכנס בשורה הראשונה |
+| 6 | הוסיפו `class="required"` לפסקה שלמטה | גם לה יש כוכבית |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
 
 ---
 ---
@@ -1440,6 +2116,70 @@ F12 → בחרו את הקישור → לשונית **Styles**.
 
 <div dir="rtl" align="right">
 
+### 🧪 דוגמה להעתקה ולמשחק – קרב ספציפיות – מי מנצח?
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-10-specificity.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** חמש פסקאות: 1 אפורה · 2 זהב · 3 סלמון · 4 סגולה · 5 ירוקה. ליד כל כלל ב-CSS כתוב הניקוד שלו.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Specificity</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    p    { font-size: 22px; padding: 10px; }
+
+    /* Five rules fight over the SAME property: background-color */
+    p          { background-color: lightgray; }   /* (0,0,0,1) */
+    .msg       { background-color: lightblue; }   /* (0,0,1,0) */
+    p.msg      { background-color: lightgreen; }  /* (0,0,1,1) */
+    .box .msg  { background-color: gold; }        /* (0,0,2,0) */
+    #special   { background-color: salmon; }      /* (0,1,0,0) */
+  </style>
+</head>
+<body>
+  <div class="box">
+    <p>1. Just a p</p>
+    <p class="msg">2. p with class msg, inside .box</p>
+    <p class="msg" id="special">3. class AND id</p>
+    <p class="msg" style="background-color: violet;">4. inline style (1,0,0,0)</p>
+  </div>
+  <p class="msg">5. msg, but outside .box</p>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | הפכו את `#special` להערה (**Ctrl+/**) | פסקה 3 הופכת לזהב – הכלל הבא בתור, `.box .msg`, מנצח |
+| 2 | הפכו גם את `.box .msg` להערה | פסקאות 2 ו-3 ירוקות – עכשיו `p.msg` (0,0,1,1) מנצח |
+| 3 | החזירו הכול. גזרו את הכלל `p { background-color: lightgray; }` והדביקו אותו **בסוף** הבלוק | **שום דבר לא משתנה!** סדר קובע רק כשהספציפיות **שווה** |
+| 4 | הוסיפו `!important` לכלל של `p`: `background-color: lightgray !important;` | **הכול** אפור, אפילו פסקה 4 עם ה-inline. בגלל זה `!important` מסוכן – מחקו אותו |
+| 5 | ב-CSS: `.box .msg` → `.msg.msg.msg` | עדיין מנצח את `p.msg` – (0,0,3,0). ספרו בעצמכם |
+| 6 | כתבו כלל חדש שיצבע את פסקה 5 בכתום **בלי** `!important` ובלי לשנות HTML | רמז: צריך ניקוד גבוה מ-(0,0,1,1). למשל `body > p.msg` |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
+> 🔍 **ב-F12:** לחצו על פסקה 2 → **Styles**. תראו את כל הכללים שתופסים אותה – המנצח למעלה, וכל המפסידים ~~מחוקים בקו~~.
+
+
 ---
 ---
 
@@ -1594,6 +2334,80 @@ div  { font-size: 20px; }
 
 <div dir="rtl" align="right">
 
+### 🧪 דוגמה להעתקה ולמשחק – מה עובר מאבא לילדים ומה לא
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-11-inheritance.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** כל הטקסט בפונט Georgia וירוק – אבל המסגרת האדומה רק סביב ה-body. בכרטיס: טקסט כחול-כהה, קישור אחד כחול רגיל ואחד שיורש. שני כפתורים בפונטים שונים.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inheritance</title>
+  <style>
+    body {
+      font-family: Georgia, serif;   /* INHERITED by children     */
+      color: darkgreen;              /* INHERITED by children     */
+      border: 3px solid red;         /* NOT inherited             */
+      padding: 20px;                 /* NOT inherited             */
+    }
+
+    .card {
+      background-color: lightyellow;
+      border: 2px dashed gray;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .card-blue { color: navy; }      /* everything inside becomes navy */
+
+    .inherit-link { color: inherit; }        /* links do NOT inherit by default */
+    button        { font-size: 18px; }
+    .inherit-btn  { font-family: inherit; }  /* buttons do NOT inherit fonts */
+  </style>
+</head>
+<body>
+  <h1>I inherit Georgia and green</h1>
+  <p>Me too. But I did NOT get the red border.</p>
+
+  <div class="card card-blue">
+    <p>I am inside .card-blue, so I am navy.</p>
+    <p>Normal link: <a href="#">I stay blue</a></p>
+    <p>Fixed link: <a href="#" class="inherit-link">I inherit navy</a></p>
+  </div>
+
+  <button>Default button font</button>
+  <button class="inherit-btn">Inherited font</button>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | ב-`body`: `darkgreen` → `purple` | כל הטקסט בדף סגול (חוץ מהכרטיס, שיש לו צבע משלו) |
+| 2 | ב-`body`: `Georgia, serif` → `"Courier New", monospace` | כל הדף בפונט של מכונת כתיבה – משורה אחת |
+| 3 | ב-HTML: מחקו את `card-blue` מה-`class` של הכרטיס | הטקסט בכרטיס חוזר לירוק – יורש שוב מה-body |
+| 4 | **F12** → לחצו על ה-`<h1>` → **Styles** | תראו כותרת **Inherited from body** – שם רואים מה עבר בירושה |
+| 5 | ב-`.card`: מחקו את `background-color` | הרקע לא "יורש" צהוב – הכרטיס פשוט שקוף |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
+
 ---
 ---
 
@@ -1644,6 +2458,82 @@ F12 → לחצו על האלמנט → לשונית **Styles**.
 
 > 💡 **הלשונית Computed** מראה את הערך **הסופי** שהדפדפן חישב,
 > אחרי כל ההכרעות. אם שם רשום משהו אחר ממה שציפיתם – עקבו אחורה.
+
+### 🧪 דוגמה להעתקה ולמשחק – בלש CSS – שלוש תעלומות
+
+**📋 מה עושים – שלב אחר שלב:**
+
+1. ב-VS Code, בתוך תיקיית התרגול שלכם (`css-playground`): **File → New File**.
+2. שמרו את הקובץ בשם **`m1-12-cascade-detective.html`** (חשוב: הסיומת `.html`).
+3. בקוד שלמטה – לחצו על כפתור ההעתקה 📋 שבפינה העליונה (או סמנו הכול והעתיקו עם **Ctrl+C**).
+4. הדביקו בקובץ הריק (**Ctrl+V**) ושמרו (**Ctrl+S**).
+5. קליק ימני על הקובץ → **Open with Live Server**. הדף ייפתח בדפדפן.
+
+**👀 מה אמורים לראות:** שלושה כפתורים שבורים: Buy לא ירוק, Delete לא אדום, ו-Help שהטקסט שלו לא נראה. ופסקה סגולה.
+
+</div>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cascade detective</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .btn { padding: 12px 24px; font-size: 18px; border: none; color: white; }
+
+    /* Mystery 1: why is the Buy button NOT green? */
+    .buy-btn { background-color: green; }
+
+    /* Mystery 2: why is the Delete button NOT red? */
+    .actions .delete { background-color: gray; }
+    .delete { background-color: red; }
+
+    /* Mystery 3: why can't we read the Help button? */
+    .help { background-color: white; }
+
+    /* Same specificity -> the LAST rule wins */
+    .note { color: blue; }
+    .note { color: purple; }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button class="btn by-btn">Buy</button>
+    <button class="btn delete">Delete</button>
+    <button class="btn help">Help</button>
+  </div>
+  <p class="note">I am purple because my rule is the last one.</p>
+</body>
+</html>
+```
+
+<div dir="rtl" align="right">
+
+**🎮 עכשיו שחקו!** כל שורה בטבלה = שינוי אחד. משנים → שומרים (**Ctrl+S**) → מסתכלים בדפדפן.
+(Live Server מרענן לבד. לא קרה כלום? בדקו ששמרתם.)
+
+| # | מה משנים בקוד | מה יקרה בדפדפן |
+|---|----------------|-----------------|
+| 1 | **F12** → לחצו על כפתור Buy → **Styles**. האם הכלל `.buy-btn` מופיע? | **לא מופיע** = צעד 1: הסלקטור לא תופס. מצאו את שגיאת הכתיב ב-HTML ותקנו |
+| 2 | **F12** → לחצו על Delete. מה רואים ליד `.delete`? | **מחוק בקו** = צעד 2: הפסיד בספציפיות. חשבו: (0,0,2,0) מול (0,0,1,0) |
+| 3 | **F12** → לחצו על Help. הכלל מופיע ולא מחוק – אז מה הבעיה? | צעד 3: הכלל עובד, אבל לבן על לבן. שנו את `color` של הכפתור |
+| 4 | ב-CSS: החליפו את סדר שני הכללים של `.note` | הפסקה כחולה – אותה ספציפיות, האחרון מנצח |
+| 5 | **F12** → לשונית **Computed** על הפסקה | רואים את הערך הסופי של `color` – אחרי כל ההכרעות |
+
+> 🎨 **תורכם:** אחרי הטבלה – החליפו את כל הטקסטים בטקסטים שלכם (שם, תחביב, קבוצה אהובה)
+> ואת כל הצבעים בצבעים שאתם אוהבים. **אי אפשר לשבור כלום** – במקרה הכי גרוע מעתיקים שוב.
+
+<details dir="rtl">
+<summary><b>💡 הפתרון לשלוש התעלומות</b></summary>
+
+1. **Buy:** ב-HTML כתוב `by-btn` במקום `buy-btn`. מתקנים ל-`class="btn buy-btn"`.
+2. **Delete:** `.actions .delete` (0,0,2,0) חזק מ-`.delete` (0,0,1,0). מוחקים את הכלל האפור, או משנים את הכלל האדום ל-`.actions .delete` ומעבירים אותו לסוף.
+3. **Help:** טקסט לבן (`color: white` מ-`.btn`) על רקע לבן. מוסיפים ל-`.help`: `color: navy;`.
+
+</details>
+
 
 ---
 ---

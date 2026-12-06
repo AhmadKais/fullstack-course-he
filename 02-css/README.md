@@ -2,7 +2,8 @@
 
 # 🎨 חלק ב׳ – CSS
 
-> **מצב:** 🚧 בבנייה – מודול 1 מוכן, מודולים 2–9 בהכנה.
+> **מצב:** ✅ כל 9 המודולים מוכנים – בכל נושא יש 📖 הסבר ו-🧪 **דוגמה מלאה להעתקה ולמשחק** (64 דוגמאות).
+> מודולים 1–2 כוללים גם תרגילים, פתרונות ושאלות חזרה; במודולים 3–9 – תרגילים בהכנה.
 > **היקף מומלץ:** 7 מפגשים · 28 שעות.
 
 CSS הוא ה**מראה**: צבע, מיקום, גודל, תנועה. את השלד כבר בנינו ב-HTML;
@@ -15,14 +16,14 @@ CSS הוא ה**מראה**: צבע, מיקום, גודל, תנועה. את השל
 | # | מודול | מה לומדים | מצב |
 |---|-------|-----------|------|
 | 1 | [מבוא וסלקטורים](01-intro-selectors/) | 3 דרכי שילוב, סלקטורים, משלבים, ספציפיות, ירושה | ✅ מוכן |
-| 2 | [צבעים וטיפוגרפיה](02-colors-typography/) | HEX/RGB/HSL, פונטים, `@font-face`, יחידות טקסט, ניגודיות | 🚧 |
-| 3 | [מודל הקופסה](03-box-model/) | `margin` `border` `padding`, `box-sizing`, קריסת שוליים | 🚧 |
-| 4 | [Display ומיקום](04-display-position/) | block/inline, `position`, `z-index`, `float` | 🚧 |
-| 5 | [Flexbox](05-flexbox/) | ציר ראשי ומשני, יישור, `flex-grow`, פריסות נפוצות | 🚧 |
-| 6 | [CSS Grid](06-grid/) | עמודות ושורות, `grid-template-areas`, `minmax`, `auto-fit` | 🚧 |
-| 7 | [עיצוב רספונסיבי](07-responsive/) | Media Queries, Mobile First, יחידות יחסיות, תמונות | 🚧 |
-| 8 | [מעברים ואנימציות](08-transitions-animations/) | `transition`, `transform`, `@keyframes`, ביצועים | 🚧 |
-| 9 | [CSS מודרני](09-modern-css/) | משתנים, `clamp`, מצב כהה, ארגון קוד, מוסכמות שמות | 🚧 |
+| 2 | [צבעים וטיפוגרפיה](02-colors-typography/) | HEX/RGB/HSL, פונטים, `@font-face`, יחידות טקסט, ניגודיות | ✅ |
+| 3 | [מודל הקופסה](03-box-model/) | `margin` `border` `padding`, `box-sizing`, קריסת שוליים | ✅ |
+| 4 | [Display ומיקום](04-display-position/) | block/inline, `position`, `z-index`, `float` | ✅ |
+| 5 | [Flexbox](05-flexbox/) | ציר ראשי ומשני, יישור, `flex-grow`, פריסות נפוצות | ✅ |
+| 6 | [CSS Grid](06-grid/) | עמודות ושורות, `grid-template-areas`, `minmax`, `auto-fit` | ✅ |
+| 7 | [עיצוב רספונסיבי](07-responsive/) | Media Queries, Mobile First, יחידות יחסיות, תמונות | ✅ |
+| 8 | [מעברים ואנימציות](08-transitions-animations/) | `transition`, `transform`, `@keyframes`, ביצועים | ✅ |
+| 9 | [CSS מודרני](09-modern-css/) | משתנים, `clamp`, מצב כהה, ארגון קוד, מוסכמות שמות | ✅ |
 
 ---
 
