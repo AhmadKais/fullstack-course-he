@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>תרגיל 1 – אותו צבע, ארבעה כתיבים</title>
+  <style>
+    /* עיצוב עזר – אל תשנו */
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 18px; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .row div { height: 70px; border-radius: 8px; border: 1px dashed #999;
+               display: flex; align-items: flex-end; justify-content: center;
+               font: 0.75rem monospace; padding-bottom: 4px; }
+
+    /* ==========================================================
+       ⬇️ כתבו את הפתרון שלכם כאן. אל תיגעו ב-HTML שלמטה. ⬇️
+
+       בכל שורה – ארבע תיבות, וכולן צריכות לצאת באותו צבע בדיוק.
+       כל תיבה בכתיב אחר: שם · HEX · rgb() · hsl()
+       ========================================================== */
+
+    /* שורה 1 – אדום */
+    .red-name { background-color: red; }   /* ← זו דוגמה, כבר פתורה */
+    .red-hex  { }
+    .red-rgb  { }
+    .red-hsl  { }
+
+    /* שורה 2 – לבן (טיפ: ב-hsl הבהירות היא 100%) */
+    .white-name { }
+    .white-hex  { }
+    .white-rgb  { }
+    .white-hsl  { }
+
+    /* שורה 3 – כחול (blue) */
+    .blue-name { }
+    .blue-hex  { }
+    .blue-rgb  { }
+    .blue-hsl  { }
+
+    /* שורה 4 – צהוב (yellow) */
+    .yellow-name { }
+    .yellow-hex  { }
+    .yellow-rgb  { }
+    .yellow-hsl  { }
+
+    /* שורה 5 – אתגר: אפור "gray" = #808080. כתבו אותו ב-rgb וב-hsl.
+       ואז: למה ב-hsl לא משנה איזה גוון (H) תכתבו? כתבו תשובה בהערה. */
+    .gray-name { }
+    .gray-hex  { }
+    .gray-rgb  { }
+    .gray-hsl  { }
+
+    /* ✍️ תשובה לשורה 5:
+       ...
+    */
+  </style>
+</head>
+<body>
+
+  <h1>אותו צבע – ארבעה כתיבים</h1>
+  <p>אם כל ארבע התיבות בשורה יוצאות זהות – הצלחתם. תיבה ריקה = עוד לא כתבתם.</p>
+
+  <div class="row">
+    <div class="red-name">name</div><div class="red-hex">hex</div>
+    <div class="red-rgb">rgb</div><div class="red-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="white-name">name</div><div class="white-hex">hex</div>
+    <div class="white-rgb">rgb</div><div class="white-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="blue-name">name</div><div class="blue-hex">hex</div>
+    <div class="blue-rgb">rgb</div><div class="blue-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="yellow-name">name</div><div class="yellow-hex">hex</div>
+    <div class="yellow-rgb">rgb</div><div class="yellow-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="gray-name">name</div><div class="gray-hex">hex</div>
+    <div class="gray-rgb">rgb</div><div class="gray-hsl">hsl</div>
+  </div>
+
+</body>
+</html>

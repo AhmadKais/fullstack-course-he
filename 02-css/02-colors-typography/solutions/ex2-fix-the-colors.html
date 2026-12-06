@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פתרון 2 – הצילו את הדף!</title>
+  <style>
+    /* ===================== הפתרון =====================
+       יש יותר מתשובה נכונה אחת. הבדיקה: יחס ניגודיות ≥ 4.5:1
+       (F12 → Styles → ריבוע הצבע → Contrast ratio ✅)
+       ==================================================== */
+
+    body {
+      font-family: system-ui, sans-serif; max-width: 760px;
+      margin: 0 auto; padding: 20px; line-height: 1.8;
+      background-color: #ffffff;
+      /* בעיה 1: #bbb על לבן ≈ 1.9:1 – כמעט בלתי קריא.
+         תיקון: אפור כהה ≈ 12.6:1. עדיין רך יותר משחור מוחלט. */
+      color: #333333;
+    }
+
+    h1 {
+      /* בעיה 2: צהוב בהיר על לבן ≈ 1.1:1 – הכותרת "נעלמת".
+         תיקון: צבע כהה. ירוק-זית מתאים לאווירת יוגה. */
+      color: #2f5d3a;
+    }
+
+    .notice {
+      background-color: #3366ff;
+      /* בעיה 3: אדום על כחול – ניגודיות ≈ 1.3:1, והעיניים "רועדות".
+         תיקון: לבן על הכחול ≈ 4.7:1. */
+      color: #ffffff;
+      padding: 12px; border-radius: 6px;
+    }
+
+    .btn {
+      /* בעיה 4: לבן על ירוק בהיר ≈ 1.4:1.
+         תיקון: מכהים את הרקע (או לחלופין – טקסט כהה על הרקע הבהיר). */
+      background-color: #237a35;
+      color: #ffffff;
+      border: none; padding: 10px 22px; border-radius: 6px; font-size: 1rem;
+    }
+
+    .hero {
+      height: 180px; border-radius: 10px;
+      background: linear-gradient(135deg, #f8f9fa, #dee2e6);
+      display: flex; align-items: flex-end;
+    }
+    .hero-text {
+      /* בעיה 5: טקסט לבן על רקע כמעט לבן.
+         תיקון: פס כהה חצי-שקוף מאחורי הטקסט – הטקסט הלבן נשאר. */
+      color: #ffffff;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 0 0 10px 10px;
+      padding: 14px; font-size: 1.4rem; width: 100%;
+    }
+
+    .card {
+      border: 1px solid #ddd; padding: 14px; border-radius: 8px; margin: 14px 0;
+      /* בעיה 6: opacity מחליש גם את הטקסט, לא רק את הרקע.
+         תיקון: מוחקים opacity, ושמים את השקיפות ברקע בלבד. */
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>סטודיו יוגה "נשימה"</h1>
+
+  <p>
+    שיעורים לכל הרמות, בבוקר ובערב. הצטרפו לשיעור ניסיון ראשון בחינם
+    ותגלו כמה טוב אפשר להרגיש אחרי שעה אחת בלבד.
+  </p>
+
+  <p class="notice">📢 שימו לב: השבוע אין שיעור ביום שלישי.</p>
+
+  <button class="btn">להרשמה לשיעור ניסיון</button>
+
+  <h2>הסטודיו</h2>
+  <div class="hero">
+    <div class="hero-text">אולם מואר, 40 מ"ר, נוף לים</div>
+  </div>
+
+  <div class="card">
+    <h3>מנוי חודשי</h3>
+    <p>שיעורים ללא הגבלה – 350 ₪ לחודש.</p>
+  </div>
+
+</body>
+</html>

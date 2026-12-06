@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>תרגיל 3 – פלטה ב-HSL</title>
+  <style>
+    /* עיצוב עזר – אל תשנו */
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 18px; line-height: 1.7; }
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+    .palette div { height: 80px; border-radius: 8px; border: 1px dashed #999;
+                   display: flex; align-items: flex-end; justify-content: center;
+                   font: 0.75rem monospace; padding-bottom: 4px; }
+    .btn { border: none; padding: 10px 22px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-inline-end: 8px; }
+    .alert { padding: 12px 16px; border-radius: 6px; margin: 8px 0; border-inline-start: 5px solid; }
+
+    /* ==========================================================
+       ⬇️ כתבו את הפתרון שלכם כאן ⬇️
+
+       שלב 0: בחרו גוון (H) אחד למותג שלכם, בין 0 ל-360.
+              כתבו אותו כאן: ___
+       ========================================================== */
+
+    /* חלק א׳ – 5 דרגות בהירות של אותו גוון.
+       אותו H ואותו S בכולן, רק L משתנה: 95% · 80% · 55% · 35% · 15%
+       בדרגות הכהות (35%, 15%) – צבעו את הטקסט בלבן. */
+    .shade-1 { }
+    .shade-2 { }
+    .shade-3 { }
+    .shade-4 { }
+    .shade-5 { }
+
+    /* חלק ב׳ – כפתור ראשי.
+       רקע = shade-3, טקסט לבן.
+       ב-hover: אותו צבע, בהירות נמוכה ב-10%. */
+    .btn-primary { }
+    .btn-primary:hover { }
+
+    /* כפתור משני: רקע shade-1, טקסט shade-4. ב-hover: רקע shade-2. */
+    .btn-secondary { }
+    .btn-secondary:hover { }
+
+    /* חלק ג׳ – שלוש הודעות מערכת.
+       לכל אחת: רקע בהיר מאוד (L ≈ 93%), טקסט כהה (L ≈ 25%)
+       ומסגרת בצד (border-color) בבהירות בינונית (L ≈ 45%).
+       הגוונים: הצלחה = 130 · אזהרה = 40 · שגיאה = 0 */
+    .alert-success { }
+    .alert-warning { }
+    .alert-error   { }
+
+    /* חלק ד׳ – בונוס: שנו את הגוון שבחרתם בשלב 0 לגוון אחר.
+       כמה שורות הייתם צריכים לשנות? כתבו בהערה.
+       (במודול 9 נלמד איך לעשות את זה בשורה אחת בלבד) */
+  </style>
+</head>
+<body>
+
+  <h1>פלטת המותג שלי</h1>
+
+  <h2>א. חמש דרגות</h2>
+  <div class="palette">
+    <div class="shade-1">L 95%</div>
+    <div class="shade-2">L 80%</div>
+    <div class="shade-3">L 55%</div>
+    <div class="shade-4">L 35%</div>
+    <div class="shade-5">L 15%</div>
+  </div>
+
+  <h2>ב. כפתורים</h2>
+  <button class="btn btn-primary">כפתור ראשי</button>
+  <button class="btn btn-secondary">כפתור משני</button>
+
+  <h2>ג. הודעות מערכת</h2>
+  <div class="alert alert-success">✅ ההזמנה התקבלה בהצלחה.</div>
+  <div class="alert alert-warning">⚠️ נותרו רק 2 פריטים במלאי.</div>
+  <div class="alert alert-error">❌ מספר הכרטיס שגוי.</div>
+
+</body>
+</html>

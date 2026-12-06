@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>תרגיל 4 – באנר עם מעברי צבע ושקיפות</title>
+  <style>
+    /* עיצוב עזר – אל תשנו */
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; line-height: 1.7; }
+    .banner { min-height: 320px; display: flex; flex-direction: column;
+              justify-content: flex-end; padding: 30px; }
+    .banner h1 { margin: 0 0 8px; font-size: 2.2rem; }
+    .caption { padding: 14px 18px; border-radius: 10px; max-width: 520px; }
+    .btn { display: inline-block; padding: 12px 28px; border-radius: 999px;
+           text-decoration: none; font-weight: bold; margin-top: 14px; }
+    .strip { height: 40px; }
+    .ticket { margin: 30px; padding: 20px; border-radius: 12px; max-width: 420px; }
+
+    /* ==========================================================
+       ⬇️ כתבו את הפתרון שלכם כאן ⬇️
+       ========================================================== */
+
+    /* 1. .banner – רקע linear-gradient באלכסון (135deg)
+          משלושה צבעים לבחירתכם. הטקסט – לבן. */
+    .banner { }
+
+    /* 2. .caption – רקע שחור שקוף למחצה (rgba או hsl עם /),
+          כך שרואים את הגרדיאנט מבעדו, אבל הטקסט קריא.
+          ❌ בלי opacity! (למה? כתבו בהערה) */
+    .caption { }
+
+    /* 3. .btn – רקע לבן, טקסט בגוון של הצבע הראשון בגרדיאנט.
+          ⚠️ בדקו ניגודיות ב-F12! אם נכשל – הכהו את הגוון.
+          ב-hover: רקע לבן שקוף (0.85) */
+    .btn { }
+    .btn:hover { }
+
+    /* 4. .strip – פס "דגל" עם 3 פסים חדים (בלי מעבר הדרגתי!),
+          לרוחב (90deg). רמז: עצירות צבע כפולות, כמו בדוגמה 7. */
+    .strip { }
+
+    /* 5. ⭐ .ticket – כרטיס עם radial-gradient שיוצא מהפינה העליונה
+          (circle at top right), ומסגרת 2px בצבע הטקסט בעזרת currentColor. */
+    .ticket { }
+  </style>
+</head>
+<body>
+
+  <section class="banner">
+    <div class="caption">
+      <h1>פסטיבל אוכל רחוב 🌮</h1>
+      <p>שלושה ימים, ארבעים דוכנים, מוזיקה חיה עד חצות.</p>
+      <a href="#" class="btn">לרכישת כרטיסים</a>
+    </div>
+  </section>
+
+  <div class="strip"></div>
+
+  <div class="ticket">
+    <h2>🎟️ כרטיס VIP</h2>
+    <p>כניסה מהירה · שתייה חופשית · מקום ישיבה מול הבמה</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פתרון 3 – פלטה ב-HSL</title>
+  <style>
+    /* עיצוב עזר – אל תשנו */
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 18px; line-height: 1.7; }
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+    .palette div { height: 80px; border-radius: 8px; border: 1px dashed #999;
+                   display: flex; align-items: flex-end; justify-content: center;
+                   font: 0.75rem monospace; padding-bottom: 4px; }
+    .btn { border: none; padding: 10px 22px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-inline-end: 8px; }
+    .alert { padding: 12px 16px; border-radius: 6px; margin: 8px 0; border-inline-start: 5px solid; }
+
+    /* ===================== הפתרון =====================
+       שלב 0: הגוון שנבחר – 260 (סגול-כחלחל). רוויה קבועה: 70%.
+       ==================================================== */
+
+    /* חלק א׳ – אותו H ואותו S, רק L יורד */
+    .shade-1 { background: hsl(260, 70%, 95%); }
+    .shade-2 { background: hsl(260, 70%, 80%); }
+    .shade-3 { background: hsl(260, 70%, 55%); }
+    .shade-4 { background: hsl(260, 70%, 35%); color: white; }
+    .shade-5 { background: hsl(260, 70%, 15%); color: white; }
+
+    /* חלק ב׳ – כפתורים */
+    .btn-primary { background: hsl(260, 70%, 55%); color: white; }
+    .btn-primary:hover { background: hsl(260, 70%, 45%); }   /* L פחות 10% */
+
+    .btn-secondary { background: hsl(260, 70%, 95%); color: hsl(260, 70%, 35%); }
+    .btn-secondary:hover { background: hsl(260, 70%, 80%); }
+
+    /* חלק ג׳ – הודעות מערכת: אותה "נוסחה", גוון אחר.
+       רקע L 93% · טקסט L 25% · פס צד L 45% */
+    .alert-success {
+      background: hsl(130, 60%, 93%);
+      color: hsl(130, 60%, 25%);
+      border-color: hsl(130, 60%, 45%);
+    }
+    .alert-warning {
+      background: hsl(40, 90%, 93%);
+      color: hsl(40, 90%, 25%);
+      border-color: hsl(40, 90%, 45%);
+    }
+    .alert-error {
+      background: hsl(0, 75%, 93%);
+      color: hsl(0, 75%, 25%);
+      border-color: hsl(0, 75%, 45%);
+    }
+
+    /* חלק ד׳ – בונוס:
+       כדי להחליף גוון צריך לשנות את 260 ב-9 מקומות (5 דרגות + 4 בכפתורים).
+       קל לפספס אחד! במודול 9 נכתוב --hue: 260; פעם אחת,
+       ונשתמש ב-hsl(var(--hue), 70%, 55%) בכל מקום. */
+  </style>
+</head>
+<body>
+
+  <h1>פלטת המותג שלי</h1>
+
+  <h2>א. חמש דרגות</h2>
+  <div class="palette">
+    <div class="shade-1">L 95%</div>
+    <div class="shade-2">L 80%</div>
+    <div class="shade-3">L 55%</div>
+    <div class="shade-4">L 35%</div>
+    <div class="shade-5">L 15%</div>
+  </div>
+
+  <h2>ב. כפתורים</h2>
+  <button class="btn btn-primary">כפתור ראשי</button>
+  <button class="btn btn-secondary">כפתור משני</button>
+
+  <h2>ג. הודעות מערכת</h2>
+  <div class="alert alert-success">✅ ההזמנה התקבלה בהצלחה.</div>
+  <div class="alert alert-warning">⚠️ נותרו רק 2 פריטים במלאי.</div>
+  <div class="alert alert-error">❌ מספר הכרטיס שגוי.</div>
+
+</body>
+</html>

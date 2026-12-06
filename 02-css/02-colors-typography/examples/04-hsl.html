@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>04 - HSL</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    div  { padding: 15px; }
+
+    /* hsl(hue, saturation, lightness)
+       hue:        0-360  (0 red, 120 green, 240 blue)
+       saturation: 0% gray -> 100% vivid
+       lightness:  0% black -> 50% normal -> 100% white  */
+
+    .light  { background: hsl(210, 80%, 85%); }
+    .normal { background: hsl(210, 80%, 55%); }
+    .dark   { background: hsl(210, 80%, 25%); color: white; }
+
+    .btn {
+      background: hsl(150, 60%, 32%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+    }
+    .btn:hover {
+      background: hsl(150, 60%, 22%);   /* same color, lightness -10% */
+    }
+
+    /* TRY IT:
+       1. Change 210 to 340 in all three boxes. New palette!
+       2. Change the button hue 150 to 25 (also in :hover).
+       3. Set saturation to 0%. What happens?
+    */
+  </style>
+</head>
+<body>
+  <div class="light">lightness 85%</div>
+  <div class="normal">lightness 55%</div>
+  <div class="dark">lightness 25%</div>
+  <br>
+  <button class="btn">Hover me</button>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>06 - Inheritance and currentColor</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+
+    /* color is inherited by everything inside */
+    .parent { color: darkgreen; }
+    .parent a { color: inherit; }   /* links don't inherit by default */
+
+    /* currentColor = "whatever my color is" */
+    .tag {
+      border: 2px solid currentColor;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .red  { color: crimson; }
+    .blue { color: royalblue; }
+
+    /* TRY IT:
+       1. Change .parent color to navy.
+       2. Delete the ".parent a" rule. What color is the link now?
+       3. Add a .green tag with only: color: green;
+    */
+  </style>
+</head>
+<body>
+  <div class="parent">
+    <h2>Title</h2>
+    <p>Paragraph with a <a href="#">link</a>.</p>
+  </div>
+
+  <span class="tag red">HTML</span>
+  <span class="tag blue">CSS</span>
+</body>
+</html>

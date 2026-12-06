@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>08 - Contrast</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    p    { padding: 12px; }
+
+    /* Text needs a contrast ratio of at least 4.5:1 */
+    .bad  { background: white;  color: #c8c8c8; }  /* ~1.7:1  hard to read */
+    .bad2 { background: yellow; color: white; }    /* ~1.1:1  */
+    .good { background: white;  color: #555555; }  /* ~7.5:1  easy to read */
+
+    /* HOW TO CHECK:
+       F12 -> select the text -> Styles -> click the color square
+       -> look for "Contrast ratio"
+
+       TRY IT:
+       1. Check the ratio of .bad in F12.
+       2. Fix .bad and .bad2 until you see a checkmark.
+    */
+  </style>
+</head>
+<body>
+  <p class="bad">Light gray on white - hard to read</p>
+  <p class="bad2">White on yellow - almost invisible</p>
+  <p class="good">Dark gray on white - easy to read</p>
+</body>
+</html>

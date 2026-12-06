@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פתרון 5 – גרסה כהה</title>
+  <style>
+    /* ===================== הפתרון =====================
+       ⭐ הגרסה הכהה: העתק מדויק של ex5-brand-theme.html –
+       ההבדל היחיד הוא הערכים בתוך :root.
+       ==================================================== */
+
+    /* 🎨 כל הצבעים של האתר – רק כאן */
+    :root {
+      /* אותו מותג – גרסה כהה. שימו לב:
+         · הרקעים התהפכו לכהים, הטקסטים לבהירים.
+         · primary קצת בהיר יותר, כדי שיבלוט על רקע כהה.
+         · primary-light נהיה כהה! (הוא משמש כרקע עדין – ב-cta).
+         · שום דבר מתחת ל-:root לא השתנה. */
+      --primary:       hsl(14, 60%, 45%);
+      --primary-dark:  hsl(14, 60%, 33%);
+      --primary-light: hsl(14, 30%, 20%);
+      --primary-text:  hsl(14, 70%, 65%);   /* primary כשהוא משמש כצבע טקסט */
+      --accent:        hsl(42, 85%, 55%);
+      --accent-text:   hsl(30, 80%, 12%);
+
+      --bg:            hsl(20, 15%, 9%);
+      --surface:       hsl(20, 12%, 14%);
+      --text:          hsl(35, 30%, 92%);
+      --text-muted:    hsl(30, 12%, 68%);
+      --border:        hsl(20, 10%, 25%);
+    }
+
+    /* ---------- מכאן: אין אף צבע קשיח, רק var() ---------- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, sans-serif; line-height: 1.7;
+      background: var(--bg); color: var(--text);
+    }
+
+    header {
+      background: var(--primary); color: white;
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    header a { color: white; margin-inline-start: 16px; text-decoration: none; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white; text-align: center; padding: 50px 20px;
+    }
+    /* ⚠️ לקח מהמצב הכהה: כאן היה color: var(--primary-light).
+       בבהיר זה עבד, אבל בכהה primary-light הוא רקע כהה – והטקסט נעלם.
+       משתנה אחד = תפקיד אחד. טקסט על רקע primary? לבן שקוף. */
+    .hero p { color: rgba(255, 255, 255, 0.92); }
+
+    main { max-width: 900px; margin: 0 auto; padding: 24px; }
+
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .dish {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .dish h3 { margin: 0; color: var(--primary-text); }
+    .dish p  { color: var(--text-muted); }
+    .dish .price { font-weight: bold; color: var(--text); }
+    .tag {
+      display: inline-block; font-size: 0.8rem; padding: 1px 10px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-text);
+    }
+
+    .btn {
+      display: inline-block; background: var(--primary); color: white;
+      padding: 10px 22px; border-radius: 8px; text-decoration: none; margin-top: 12px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+
+    .cta {
+      margin-top: 30px; padding: 24px; border-radius: 12px; text-align: center;
+      background: var(--primary-light); border: 2px dashed var(--primary);
+    }
+
+    footer {
+      text-align: center; padding: 20px; color: var(--text-muted);
+      border-top: 1px solid var(--border); margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <strong>🍽️ המטבח של סבתא</strong>
+    <nav><a href="#">תפריט</a><a href="#">הזמנות</a><a href="#">אודות</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>אוכל ביתי, כמו פעם</h1>
+    <p>מבשלים כל בוקר מחדש, מחומרי גלם מהשוק.</p>
+    <a href="#" class="btn">להזמנת שולחן</a>
+  </section>
+
+  <main>
+    <h2>המנות שלנו</h2>
+    <div class="menu">
+      <article class="dish">
+        <h3>מג'דרה</h3>
+        <span class="tag">טבעוני</span>
+        <p>אורז, עדשים ובצל מקורמל, עם סלט ירקות.</p>
+        <div class="price">48 ₪</div>
+      </article>
+      <article class="dish">
+        <h3>קובה סלק</h3>
+        <span class="tag">הכי מבוקש</span>
+        <p>מרק סלק חמוץ-מתוק עם קובה במילוי בשר.</p>
+        <div class="price">56 ₪</div>
+      </article>
+      <article class="dish">
+        <h3>מלבי</h3>
+        <p>עם סירופ ורדים, קוקוס ובוטנים קלויים.</p>
+        <div class="price">24 ₪</div>
+      </article>
+    </div>
+
+    <div class="cta">
+      <h2>אירוע משפחתי?</h2>
+      <p>מגשי אירוח מ-10 סועדים ומעלה.</p>
+      <a href="#" class="btn">לפרטים</a>
+    </div>
+  </main>
+
+  <footer>© 2026 המטבח של סבתא</footer>
+
+</body>
+</html>

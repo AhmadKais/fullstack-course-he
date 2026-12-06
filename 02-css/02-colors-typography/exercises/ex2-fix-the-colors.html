@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>תרגיל 2 – הצילו את הדף!</title>
+  <style>
+    /* ==========================================================
+       הלקוח שלח את הדף הזה ואמר: "משהו לא נעים לעין, ואמא שלי
+       לא מצליחה לקרוא כלום". יש כאן 6 בעיות צבע.
+
+       ✅ מותר לשנות רק ערכי צבע (color, background, border-color...)
+       ❌ אל תיגעו ב-HTML
+       ✍️ ליד כל תיקון כתבו בהערה מה הייתה הבעיה.
+       🔎 בדקו כל תיקון ב-F12 → Styles → ריבוע הצבע → Contrast ratio
+       ========================================================== */
+
+    body {
+      font-family: system-ui, sans-serif; max-width: 760px;
+      margin: 0 auto; padding: 20px; line-height: 1.8;
+      background-color: #ffffff;
+      color: #bbbbbb;                       /* בעיה 1 */
+    }
+
+    h1 {
+      color: #ffff66;                       /* בעיה 2 */
+    }
+
+    .notice {
+      background-color: #3366ff;
+      color: #ff3333;                       /* בעיה 3 */
+      padding: 12px; border-radius: 6px;
+    }
+
+    .btn {
+      background-color: #90ee90;
+      color: #ffffff;                       /* בעיה 4 */
+      border: none; padding: 10px 22px; border-radius: 6px; font-size: 1rem;
+    }
+
+    .hero {
+      height: 180px; border-radius: 10px;
+      background: linear-gradient(135deg, #f8f9fa, #dee2e6);
+      display: flex; align-items: flex-end;
+    }
+    .hero-text {
+      color: #ffffff;                       /* בעיה 5 – שימו לב לרקע מאחור */
+      padding: 14px; font-size: 1.4rem; width: 100%;
+    }
+
+    .card {
+      border: 1px solid #ddd; padding: 14px; border-radius: 8px; margin: 14px 0;
+      background-color: #ffffff;
+      opacity: 0.4;                          /* בעיה 6 – רצו רק רקע שקוף */
+    }
+  </style>
+</head>
+<body>
+
+  <h1>סטודיו יוגה "נשימה"</h1>
+
+  <p>
+    שיעורים לכל הרמות, בבוקר ובערב. הצטרפו לשיעור ניסיון ראשון בחינם
+    ותגלו כמה טוב אפשר להרגיש אחרי שעה אחת בלבד.
+  </p>
+
+  <p class="notice">📢 שימו לב: השבוע אין שיעור ביום שלישי.</p>
+
+  <button class="btn">להרשמה לשיעור ניסיון</button>
+
+  <h2>הסטודיו</h2>
+  <div class="hero">
+    <div class="hero-text">אולם מואר, 40 מ"ר, נוף לים</div>
+  </div>
+
+  <div class="card">
+    <h3>מנוי חודשי</h3>
+    <p>שיעורים ללא הגבלה – 350 ₪ לחודש.</p>
+  </div>
+
+</body>
+</html>

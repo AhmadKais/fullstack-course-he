@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>09 - Palette Playground</title>
+  <style>
+    /* All site colors in ONE place. Change only these! */
+    :root {
+      --primary: hsl(220, 80%, 50%);
+      --accent:  hsl(35, 95%, 55%);
+      --bg:      #f8f9fa;
+      --text:    #212529;
+    }
+
+    /* TRY IT:
+       1. Change 220 to 150 -> green site.
+       2. Change --accent to hotpink.
+       3. Dark mode: --bg: #121212;  --text: #f1f1f1;
+    */
+
+    body   { font-family: sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--primary); color: white; padding: 15px; }
+    main   { padding: 20px; }
+    .badge { background: var(--accent); padding: 2px 10px; border-radius: 10px; }
+    .btn   { background: var(--primary); color: white; border: none; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <header><strong>My Shop</strong></header>
+  <main>
+    <h2>Headphones <span class="badge">-30%</span></h2>
+    <p>Wireless, 30 hours battery.</p>
+    <button class="btn">Add to cart</button>
+  </main>
+</body>
+</html>

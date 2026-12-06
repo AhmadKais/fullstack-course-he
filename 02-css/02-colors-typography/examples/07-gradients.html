@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>07 - Gradients</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    div  { height: 80px; margin: 10px 0; color: white; padding: 8px; }
+
+    /* gradients go in "background", NOT "background-color" */
+    .g1 { background: linear-gradient(red, blue); }
+    .g2 { background: linear-gradient(45deg, orange, purple); }
+    .g3 { background: linear-gradient(90deg, green 50%, gold 50%); } /* hard line */
+    .g4 { background: radial-gradient(circle, yellow, darkorange); }
+
+    /* TRY IT:
+       1. Change 45deg to 0deg, 90deg, 180deg.
+       2. In .g3 change 50% 50% to 30% 30%.
+       3. Make a 3-color gradient in .g1.
+    */
+  </style>
+</head>
+<body>
+  <div class="g1">linear</div>
+  <div class="g2">45deg</div>
+  <div class="g3">hard stop</div>
+  <div class="g4">radial</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פתרון 1 – אותו צבע, ארבעה כתיבים</title>
+  <style>
+    /* עיצוב עזר – אל תשנו */
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 18px; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .row div { height: 70px; border-radius: 8px; border: 1px dashed #999;
+               display: flex; align-items: flex-end; justify-content: center;
+               font: 0.75rem monospace; padding-bottom: 4px; }
+
+    /* ===================== הפתרון ===================== */
+
+    /* שורה 1 – אדום: ערוץ אדום מלא, השאר אפס. גוון 0 על הגלגל. */
+    .red-name { background-color: red; }
+    .red-hex  { background-color: #ff0000; }       /* או בקיצור #f00 */
+    .red-rgb  { background-color: rgb(255, 0, 0); }
+    .red-hsl  { background-color: hsl(0, 100%, 50%); }
+
+    /* שורה 2 – לבן: כל הערוצים מלאים. ב-hsl – בהירות 100% (H ו-S לא משנים). */
+    .white-name { background-color: white; }
+    .white-hex  { background-color: #ffffff; }     /* #fff */
+    .white-rgb  { background-color: rgb(255, 255, 255); }
+    .white-hsl  { background-color: hsl(0, 0%, 100%); }
+
+    /* שורה 3 – כחול: גוון 240 */
+    .blue-name { background-color: blue; }
+    .blue-hex  { background-color: #0000ff; }      /* #00f */
+    .blue-rgb  { background-color: rgb(0, 0, 255); }
+    .blue-hsl  { background-color: hsl(240, 100%, 50%); }
+
+    /* שורה 4 – צהוב = אדום + ירוק. גוון 60 (בין אדום 0 לירוק 120). */
+    .yellow-name { background-color: yellow; }
+    .yellow-hex  { background-color: #ffff00; }    /* #ff0 */
+    .yellow-rgb  { background-color: rgb(255, 255, 0); }
+    .yellow-hsl  { background-color: hsl(60, 100%, 50%); }
+
+    /* שורה 5 – אפור: 80 בהקסדצימלי = 128 בעשרוני. 128/255 ≈ 50% */
+    .gray-name { background-color: gray; }
+    .gray-hex  { background-color: #808080; }
+    .gray-rgb  { background-color: rgb(128, 128, 128); }
+    .gray-hsl  { background-color: hsl(0, 0%, 50%); }
+
+    /* ✍️ תשובה לשורה 5:
+       הרוויה (S) היא 0% – כלומר "אין צבע בכלל". בלי רוויה, הגוון
+       לא משפיע, ונשאר רק ציר הבהירות: שחור → אפור → לבן.
+       hsl(0, 0%, 50%) ו-hsl(200, 0%, 50%) הם אותו אפור בדיוק.
+    */
+  </style>
+</head>
+<body>
+
+  <h1>אותו צבע – ארבעה כתיבים</h1>
+  <p>אם כל ארבע התיבות בשורה יוצאות זהות – הצלחתם. תיבה ריקה = עוד לא כתבתם.</p>
+
+  <div class="row">
+    <div class="red-name">name</div><div class="red-hex">hex</div>
+    <div class="red-rgb">rgb</div><div class="red-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="white-name">name</div><div class="white-hex">hex</div>
+    <div class="white-rgb">rgb</div><div class="white-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="blue-name">name</div><div class="blue-hex">hex</div>
+    <div class="blue-rgb">rgb</div><div class="blue-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="yellow-name">name</div><div class="yellow-hex">hex</div>
+    <div class="yellow-rgb">rgb</div><div class="yellow-hsl">hsl</div>
+  </div>
+  <div class="row">
+    <div class="gray-name">name</div><div class="gray-hex">hex</div>
+    <div class="gray-rgb">rgb</div><div class="gray-hsl">hsl</div>
+  </div>
+
+</body>
+</html>
